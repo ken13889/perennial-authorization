@@ -16,3 +16,4 @@ htmlcov/
 pytest-of-*/
 credentials.json
 environment.sh
+audit/*

@@ -27,8 +27,8 @@ original **18 tests passed**. The optional SDK source was not modified.
 
 ## 2026-11-16 authorization conformance lane
 
-The findings-remediation authorization lane added fifteen focused tests and no runtime,
-wire, schema or migration change:
+The findings-remediation authorization lane added fifteen focused tests across three
+modules and no runtime, wire, schema or migration change:
 
 - `tests/test_evidence_conformance.py` (6 tests) proves the public detail/evidence route
   contract against a file-backed `DurableArtifactHost`: exact bytes, owner and action
@@ -42,7 +42,8 @@ wire, schema or migration change:
   actions, exact replay is stable, changed payload/evidence conflicts, and two owners
   can reuse identifiers without aliasing.
 
-The complete offline suite finished with **197 passed, 4 skipped, 0 failed**. The four
+The complete offline suite for that first pass finished with **197 passed, 4 skipped,
+0 failed**. The four
 skips are the optional pinned Continuum SDK and observer artifacts plus the
 editable-checkout wheel self-containedness assertion in this environment. JUnit
 results are in `docs/findings-2026-11-16/authorization-conformance-results.xml`. Ruff
@@ -51,6 +52,31 @@ schema, query or concurrency implementation changed. No authorization core defec
 reproduced; the F6 lab failure is app host wiring. The detailed disposition is in
 [findings-2026-11-16/AUTHORIZATION_CONFORMANCE.md](findings-2026-11-16/AUTHORIZATION_CONFORMANCE.md)
 and the host callback guidance is in [HOST_EVIDENCE_READER.md](HOST_EVIDENCE_READER.md).
+
+## 2026-11-16 post-recheck acceptance pass
+
+`RECHECK.md` accepted the authorization core within the tested scope and assigned the
+remaining blocking work to the SDK/app and observer lanes. This pass added the two
+authorization-side acceptance checks that are testable without those joins, again with
+no runtime, wire, schema or migration change:
+
+- `tests/test_prior_database_provisioning.py` (2 tests) proves a recognized prior database
+  can gain current human/self-test identities additively while every historical action,
+  request ID, grant and immutable decision keeps its exact stored bytes and identity. It
+  also proves the core still rejects unprovisioned and disabled principals, refuses to
+  mint credentials for them, and refuses an in-place identity rewrite.
+- `tests/test_credential_origin.py` (4 tests) proves credential retirement is
+  origin-qualified: database B cannot revoke a key issued in database A, the A key stays
+  valid, audit history stays in the origin database, current administrator permission is
+  rechecked, and expiry versus confirmed revocation remain distinct states.
+
+The complete offline suite finished with **203 passed, 4 skipped, 0 failed** in this pass.
+The same four optional-artifact skips apply. Evidence is in
+`audit/conformance-acceptance.log` and `audit/conformance-acceptance.xml`. Ruff passes
+across `src`, `tests`, `scripts` and `examples`. PostgreSQL gates were not rerun because
+no schema, query or concurrency implementation changed. The installed-wheel joint
+conformance remains blocked on the SDK/observer joins and was not performed.
+
 
 ## Verification performed
 
