@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "ApprovalDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "action_sha256": {
+          "description": "Digest of complete submitted ActionEnvelope.",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Action Sha256",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "description": "Decision wire version.",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "decided_at": {
+          "description": "Audit timestamp.",
+          "format": "date-time",
+          "title": "Decided At",
+          "type": "string"
+        },
+        "decided_by": {
+          "description": "Authenticated reviewer or policy principal.",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "title": "Decided By",
+          "type": "string"
+        },
+        "decision_id": {
+          "description": "Immutable service-issued decision identity.",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "execution_not_after": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Separate latest execution-start time; AAP approvals require one.",
+          "title": "Execution Not After"
+        },
+        "provider_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "External provider request/decision reference.",
+          "title": "Provider Reference"
+        },
+        "reason": {
+          "description": "Auditable decision reason.",
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "request_id": {
+          "description": "Request being decided.",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "state": {
+          "description": "Terminal review outcome.",
+          "enum": [
+            "approved",
+            "denied",
+            "cancelled",
+            "expired"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "request_id",
+        "action_sha256",
+        "state",
+        "decided_by",
+        "decided_at",
+        "reason"
+      ],
+      "title": "ApprovalDecision",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action_sha256": {
+      "description": "Digest of retained action bytes.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Action Sha256",
+      "type": "string"
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ApprovalDecision"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Immutable terminal decision when available."
+    },
+    "execution_state": {
+      "default": "not_started",
+      "description": "Independent effect lifecycle.",
+      "enum": [
+        "not_started",
+        "claimed",
+        "succeeded",
+        "failed",
+        "uncertain",
+        "blocked"
+      ],
+      "title": "Execution State",
+      "type": "string"
+    },
+    "request_id": {
+      "description": "Original stable action identity.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "review_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Server-configured authenticated review location.",
+      "title": "Review Url"
+    },
+    "revision": {
+      "description": "CAS revision of request/decision view.",
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "state": {
+      "description": "Review state; effect state is separate.",
+      "enum": [
+        "pending",
+        "approved",
+        "denied",
+        "cancelled",
+        "expired"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "action_sha256",
+    "revision",
+    "state"
+  ],
+  "title": "ActionReceipt",
+  "type": "object"
+}

@@ -1,0 +1,56 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "agent_id": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Agent instance identity where applicable.",
+      "title": "Agent Id"
+    },
+    "owner_id": {
+      "description": "Authoritative tenant/owner scope.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "principal_id": {
+      "description": "Authenticated human/service/agent principal, supplied by trusted host.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Principal Id",
+      "type": "string"
+    },
+    "role": {
+      "description": "Trusted purpose classification; never accepted from a model claim.",
+      "enum": [
+        "application",
+        "evaluation_trial",
+        "observer",
+        "service",
+        "human"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "required": [
+    "principal_id",
+    "owner_id",
+    "role"
+  ],
+  "title": "Actor",
+  "type": "object"
+}

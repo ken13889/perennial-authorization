@@ -1,0 +1,7 @@
+{
+  "INTEGRATION.md": "d2dee5914fa9eb4f2e3bcd1a2e67e857c603486fc2b1b2cbc7f99e9e040f267b",
+  "contracts/interop_v1.py": "f16ab9c7b1271c7754f81a1de8280c1b7d879b333196ea9662deba7df89dafa1",
+  "contracts/authorization_api_v1.py": "41dd56a0c773aff86c3acfe04b407caf967ea30c863b6580e002dafd5b670234",
+  "examples/action.json": "0e39c468a26a49d4ccf44e7f9dd86c34749c0dc650625dda181632fcec7ca83e",
+  "examples/wire_golden.json": "df2f61ea585d4c7c0d648f57ac88d8eae0f4ff8cfab4c221bcd3581b480e92c8"
+}

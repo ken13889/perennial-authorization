@@ -1,0 +1,55 @@
+# Local disposable PostgreSQL/API/worker profile. Never points at production by default.
+name: continuum-authorization-local
+x-app: &app
+  build:
+    context: .
+    args:
+      PYTHON_IMAGE: ${PYTHON_IMAGE:?Set a verified Python image tag or digest}
+  image: continuum-authorization:1.0.0
+  environment: &environment
+    AUTH_ENVIRONMENT: development
+    AUTH_DATABASE_URL: postgresql+psycopg://authorization:${AUTH_DB_PASSWORD:?Set a generated database password}@database/authorization
+    AUTH_CURSOR_SECRET: ${AUTH_CURSOR_SECRET:?Set a generated cursor secret of at least 32 bytes}
+    AUTH_PUBLIC_BASE_URL: http://127.0.0.1:8080
+  read_only: true
+  tmpfs:
+    - /tmp:size=32m,noexec,nosuid
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+services:
+  database:
+    image: ${POSTGRES_IMAGE:?Set a verified PostgreSQL image tag or digest}
+    environment:
+      POSTGRES_DB: authorization
+      POSTGRES_USER: authorization
+      POSTGRES_PASSWORD: ${AUTH_DB_PASSWORD:?Set a generated database password}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - authorization-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U authorization -d authorization"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *app
+    command: [migrate]
+    depends_on:
+      database: {condition: service_healthy}
+  api:
+    <<: *app
+    ports: [127.0.0.1:8080:8080]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+  worker:
+    <<: *app
+    command: [worker]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+volumes:
+  authorization-data:

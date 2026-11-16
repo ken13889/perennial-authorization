@@ -1,0 +1,41 @@
+{
+  "contract_version": "1.0",
+  "request_id": "approval_demo",
+  "action_kind": "candidate.promote",
+  "actor": {
+    "principal_id": "observer_demo",
+    "owner_id": "owner_demo",
+    "role": "observer",
+    "agent_id": "observer_1"
+  },
+  "run": {
+    "environment_id": "experiment_controller",
+    "conversation_id": "conv_observer",
+    "run_id": "run_observer",
+    "message_id": null,
+    "tool_call_id": null,
+    "execution_key": null,
+    "sdk_authorization_request_id": null,
+    "experiment_id": "exp_demo",
+    "case_id": "case_extract",
+    "trial_id": "trial_candidate_0"
+  },
+  "target_id": "orchestration_service",
+  "target_environment": "production_demo",
+  "expected_target_revision": "release_12",
+  "payload": {
+    "release": "release_13"
+  },
+  "payload_schema_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "candidate_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "evidence": [
+    {
+      "artifact_id": "artifact_fixture",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "media_type": "application/json",
+      "byte_size": 128
+    }
+  ],
+  "policy_revision": "policy_1",
+  "review_deadline": null
+}

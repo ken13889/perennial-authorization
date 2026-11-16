@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "description": "Typed acknowledgement of the durable, exactly-once start intent.\n\nThe fence is an operation identity bound to this execution attempt, not a\nbearer credential. The trusted host adapter must hand it to the actual effect\nboundary together with the approved action digest. A lost receipt is\nrecovered by inspecting the existing attempt; it never authorizes a new one.",
+  "properties": {
+    "action_sha256": {
+      "description": "Exact approved action digest bound to the fence.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Action Sha256",
+      "type": "string"
+    },
+    "dispatch_fence": {
+      "description": "Durable one-attempt start identity supplied to the host.",
+      "minLength": 1,
+      "title": "Dispatch Fence",
+      "type": "string"
+    },
+    "execution_id": {
+      "description": "Exact effect attempt the fence belongs to.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "request_id": {
+      "description": "Approved action whose dispatch started.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "started_at": {
+      "description": "UTC timestamp when the start intent became durable.",
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "execution_id",
+    "action_sha256",
+    "dispatch_fence",
+    "started_at"
+  ],
+  "title": "DispatchStartReceipt",
+  "type": "object"
+}

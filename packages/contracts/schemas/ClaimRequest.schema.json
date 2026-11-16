@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action_sha256": {
+      "description": "Exact approved canonical action digest.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Action Sha256",
+      "type": "string"
+    },
+    "execution_id": {
+      "description": "Stable exact effect attempt identity.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "expected_target_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Destination CAS validated by actual host executor.",
+      "title": "Expected Target Revision"
+    }
+  },
+  "required": [
+    "execution_id",
+    "action_sha256"
+  ],
+  "title": "ClaimRequest",
+  "type": "object"
+}

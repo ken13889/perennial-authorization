@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "description": "Opaque retained artifact identity; not a presigned URL.",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "byte_size": {
+          "description": "Artifact size in bytes.",
+          "minimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "media_type": {
+          "description": "Content media type.",
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "Digest of exact artifact bytes.",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "media_type",
+        "byte_size"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action_sha256": {
+      "description": "Exact executed action digest.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Action Sha256",
+      "type": "string"
+    },
+    "execution_id": {
+      "description": "Stable effect attempt identity.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "recorded_at": {
+      "description": "Receipt time.",
+      "format": "date-time",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "request_id": {
+      "description": "Approved request.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Retained effect result or diagnostic artifact."
+    },
+    "state": {
+      "description": "Execution state; uncertain is never blindly retried.",
+      "enum": [
+        "claimed",
+        "succeeded",
+        "failed",
+        "uncertain",
+        "blocked"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "execution_id",
+    "request_id",
+    "action_sha256",
+    "state",
+    "recorded_at"
+  ],
+  "title": "ExecutionReceipt",
+  "type": "object"
+}

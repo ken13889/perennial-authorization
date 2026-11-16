@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "description": "Opaque retained artifact identity; not a presigned URL.",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "byte_size": {
+          "description": "Artifact size in bytes.",
+          "minimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "media_type": {
+          "description": "Content media type.",
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "Digest of exact artifact bytes.",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "media_type",
+        "byte_size"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "operation_id": {
+      "description": "Stable operation identity.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Operation Id",
+      "type": "string"
+    },
+    "resource_ids": {
+      "default": [],
+      "description": "Created or located resources for reconciliation.",
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+        "type": "string"
+      },
+      "title": "Resource Ids",
+      "type": "array"
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Typed result artifact, where present."
+    },
+    "state": {
+      "description": "Durable operation state.",
+      "enum": [
+        "accepted",
+        "running",
+        "succeeded",
+        "failed",
+        "uncertain",
+        "cancelled"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "operation_id",
+    "state"
+  ],
+  "title": "OperationReceipt",
+  "type": "object"
+}

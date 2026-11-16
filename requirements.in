@@ -1,0 +1,20 @@
+# Runtime and verification dependencies. Local distributions are installed separately.
+colorama==0.4.6 ; sys_platform == "win32"
+tzdata==2026.6 ; sys_platform == "win32"
+pydantic>=2.11,<3
+SQLAlchemy[asyncio]>=2.0.40,<2.1
+psycopg[binary]>=3.2,<4
+alembic>=1.15,<2
+fastapi>=0.141,<1
+httpx>=0.28.1,<0.29
+jsonschema>=4.26,<5
+typer>=0.24,<1
+uvicorn>=0.52,<1
+prometheus-client>=0.24,<1
+aiosqlite>=0.22,<1
+pytest>=9,<10
+pytest-asyncio>=1.5,<2
+PyYAML>=6,<7
+ruff>=0.17,<1
+build>=1.4,<2
+hatchling>=1.27,<2

@@ -1,0 +1,16 @@
+# Optional, explicitly selected external AAP service. See docs/aap.md.
+# Both image and persistent-data path are verified against the operator's selected release.
+services:
+  withhuman:
+    profiles: [aap]
+    image: ${WITHHUMAN_IMAGE:?Set the reviewed withHuman image including its immutable sha256 digest}
+    env_file:
+      - ${WITHHUMAN_ENV_FILE:?Select the private configuration file for the pinned withHuman release}
+    volumes:
+      - withhuman-data:${WITHHUMAN_DATA_PATH:?Set the persistent data path documented by the pinned withHuman image}
+    ports:
+      - 127.0.0.1:${WITHHUMAN_LOCAL_PORT:-8090}:${WITHHUMAN_CONTAINER_PORT:?Set the port documented by the pinned release}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+volumes:
+  withhuman-data:

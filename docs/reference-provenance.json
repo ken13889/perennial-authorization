@@ -1,0 +1,147 @@
+{
+  "captured_at": "2026-11-15T15:05:16.022358+00:00",
+  "continuum_commit": "f680da40857fb7a95deaed5aeab01a1d10a1f5dd",
+  "continuum_files": 182,
+  "harness_is_plan_only": true,
+  "external_sources": [
+    {
+      "file": "gepa-api.html",
+      "url": "https://gepa-ai.github.io/gepa/api/optimize_anything/optimize_anything/",
+      "sha256": "dc33308a543bc0740ff124a445f2fa119c62bc105fd7dd2856924de18d191609",
+      "status": "captured"
+    },
+    {
+      "file": "gepa-config.html",
+      "url": "https://gepa-ai.github.io/gepa/api/optimize_anything/OptimizeAnythingConfig/",
+      "sha256": "8aa100b13da72293ef7062b373e5a94af0dec3e7da4fa06fd512a3a26a4330d1",
+      "status": "captured"
+    },
+    {
+      "file": "opik-agent.md",
+      "url": "https://www.comet.com/docs/opik/development/optimization-runs/optimization/optimize_agents.md",
+      "sha256": "624ac86474e4a0f87f1ff7abc6cb37b6be11b0d98a2536347da5b5c43f98ca12",
+      "status": "captured"
+    },
+    {
+      "file": "opik-local.md",
+      "url": "https://www.comet.com/docs/opik/self-host/local_deployment.md",
+      "sha256": "73191f4fe405a76b450c011f29a872a8b33a58120bd2356a11f4d5fd15f77224",
+      "status": "captured"
+    },
+    {
+      "file": "aap-openapi.yaml",
+      "url": "https://agentapprovalprotocol.io/openapi.yaml",
+      "sha256": "8d44a5591b16321192e398606d50da6476636cf2d453244f00279a9f9c3fca58",
+      "status": "captured"
+    },
+    {
+      "file": "aap-requests.html",
+      "url": "https://agentapprovalprotocol.io/specification/requests",
+      "sha256": "2d16de7666e76d64db0c020a1af56e7b59855d5498d90b417f936927374d09b0",
+      "status": "captured"
+    },
+    {
+      "file": "aap-async.html",
+      "url": "https://agentapprovalprotocol.io/specification/asynchronous",
+      "sha256": "b1d178825c93da9f5366e57f200edc1bfb5619d9466a2ae688e47f9c8f23c55b",
+      "status": "captured"
+    },
+    {
+      "file": "aap-security.html",
+      "url": "https://agentapprovalprotocol.io/specification/security",
+      "sha256": "2d48285e238e5f43420bee187fe494de92d0f9e4b75090110db9b29bda758aeb",
+      "status": "captured"
+    },
+    {
+      "file": "aap-sdk.html",
+      "url": "https://agentapprovalprotocol.io/docs/sdks/overview",
+      "sha256": "55acf0c73665fddd5a3ae84af5ea5fd46c3da2672bfa8398a983f4d2bffbe8df",
+      "status": "captured"
+    },
+    {
+      "file": "mcp-tools.html",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+      "sha256": "2b281dad8ddb01824f5286f192b5d71fd7a34773548bd2db4a506f5fd814aabf",
+      "status": "captured"
+    },
+    {
+      "file": "mcp-resources.html",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/resources",
+      "sha256": "0f01cd920eef74daf87c271833a43c807c0a6965aa69333cff6e62740f4f8c60",
+      "status": "captured"
+    },
+    {
+      "file": "gepa-README.md",
+      "url": "https://raw.githubusercontent.com/gepa-ai/gepa/ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309/README.md",
+      "sha256": "6ae94905435aac03ee7006c07b58d7b2518ef1bfd57230fa259d28ab0eb7c540",
+      "status": "captured"
+    },
+    {
+      "file": "gepa-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/gepa-ai/gepa/ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309/LICENSE",
+      "sha256": "10c47467a961feb40adf3294fe27dd9cba79d4d1b7cf27173b1c34586d4126c3",
+      "status": "captured"
+    },
+    {
+      "file": "aap-README.md",
+      "url": "https://raw.githubusercontent.com/agentapprovalprotocol/agentapprovalprotocol/7dd7d7d5725e5d451643de96ba243218711d043a/README.md",
+      "sha256": "91b7621e04c9bd6e84bb0e5e0d00ab6b7f78b482031140a8a4e7d7704523807e",
+      "status": "captured"
+    },
+    {
+      "file": "aap-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/agentapprovalprotocol/agentapprovalprotocol/7dd7d7d5725e5d451643de96ba243218711d043a/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "status": "captured"
+    },
+    {
+      "file": "withhuman-README.md",
+      "url": "https://raw.githubusercontent.com/withHumanAI/withHuman/dc6f673222aba5409dda44fd95b86a284586220e/README.md",
+      "sha256": "d8d9e525261ec783d93b56a184439fa6bd89dd3950fdbc6a47d8d1cc9c36f98d",
+      "status": "captured"
+    },
+    {
+      "file": "withhuman-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/withHumanAI/withHuman/dc6f673222aba5409dda44fd95b86a284586220e/LICENSE",
+      "sha256": "05d2bf81df9e76da6ad7c88b8aeac49a5e9481693c35d2d59aecc0eb9139ed06",
+      "status": "captured"
+    },
+    {
+      "file": "impri-README.md",
+      "url": "https://raw.githubusercontent.com/sekera-radim/impri/8936468806b61012789fe53b4800baf3edc6778d/README.md",
+      "sha256": "beb44c9406da3f84753ca0b9455cf34a8227ec241e01dbee7081c0735b62aedc",
+      "status": "captured"
+    },
+    {
+      "file": "impri-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/sekera-radim/impri/8936468806b61012789fe53b4800baf3edc6778d/LICENSE",
+      "sha256": "8130638e73c030b471245810fb34a3bfd8ab700e6066b137d4c546176c5b6352",
+      "status": "captured"
+    },
+    {
+      "file": "agentgate-README.md",
+      "url": "https://raw.githubusercontent.com/agentkitai/agentgate/abb46ee216c2420eae04f35de504b11862a078b5/README.md",
+      "sha256": "0e3b182ddb94742e2641ebf1f65b76c939ca04e9241ba5e671c0aeb0653fd6f8",
+      "status": "captured"
+    },
+    {
+      "file": "agentgate-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/agentkitai/agentgate/abb46ee216c2420eae04f35de504b11862a078b5/LICENSE",
+      "sha256": "6a9a7c0069a21845901c3d58924999ec9b8d5086e4c50401c3463035d819428b",
+      "status": "captured"
+    },
+    {
+      "file": "airlock-README.md",
+      "url": "https://raw.githubusercontent.com/airlock-dev/airlock/aac8fc1b94823e4e2093ca184229ad0e2420bac3/README.md",
+      "sha256": "22ce02490e56fd6394a4d59039faa5b2f1e36beb898b276e924ee40c86f61cb5",
+      "status": "captured"
+    },
+    {
+      "file": "airlock-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/airlock-dev/airlock/aac8fc1b94823e4e2093ca184229ad0e2420bac3/LICENSE",
+      "sha256": "f1027213c17d8c043b66f63a84baa0a57d5a776b9721b03f1640af1b383f5450",
+      "status": "captured"
+    }
+  ],
+  "note": "Local copies are source evidence, not implementations of either new project."
+}

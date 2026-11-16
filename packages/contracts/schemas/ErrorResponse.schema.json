@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "description": "Stable machine-readable domain error code.",
+      "title": "Code",
+      "type": "string"
+    },
+    "message": {
+      "description": "Safe bounded explanation; no secrets or raw SQL.",
+      "title": "Message",
+      "type": "string"
+    },
+    "operation_id": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Correlation with durable operation where present.",
+      "title": "Operation Id"
+    },
+    "retryable": {
+      "description": "Retry permitted under same idempotency key, never permission to repeat unknown effect.",
+      "title": "Retryable",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code",
+    "message",
+    "retryable"
+  ],
+  "title": "ErrorResponse",
+  "type": "object"
+}

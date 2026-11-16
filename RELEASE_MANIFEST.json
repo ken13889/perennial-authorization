@@ -1,0 +1,743 @@
+{
+  "contract_version": "1.0",
+  "files": {
+    ".dockerignore": {
+      "bytes": 71,
+      "sha256": "c7a8b8bd6fe874e2e20d6af7778d31395084735581c404288e8d37c591b1c66a"
+    },
+    ".gitignore": {
+      "bytes": 182,
+      "sha256": "75923d29b6a142957fe2f03e34ea3b983f6f560fbc65cc5e9fe7d23e912f0dbf"
+    },
+    "CONTRIBUTING.md": {
+      "bytes": 2177,
+      "sha256": "5f77d84ae0d28cb6a13020c6e380bb2a0c5173809707c15d7a04ec78666f86d0"
+    },
+    "Dockerfile": {
+      "bytes": 1308,
+      "sha256": "a3ac6c19b402e2aae4e2dfe5f569e2fa531c0fe1380bc9f02704efed1a8f56fc"
+    },
+    "INTEGRATION_AUDIT.md": {
+      "bytes": 13914,
+      "sha256": "0c01ca6dc0236d03eb6909efd8cc3e41aade89a85d437046134c67ff9232b0cb"
+    },
+    "INTEGRATION_CONTINUATION.md": {
+      "bytes": 17571,
+      "sha256": "5102cc97ec06bd9b64c74b5d3251882c6234e1e80090a704bd3a796ed9686d0c"
+    },
+    "INTEGRATION_CONTINUATION_2.md": {
+      "bytes": 9023,
+      "sha256": "16b1c91bdfb8fe063c435b8fa2639e428e6f0a3d822e2bf2d73972ab4fbd7494"
+    },
+    "INTEGRATION_CONTINUATION_3.md": {
+      "bytes": 7426,
+      "sha256": "2b5ba3e681bebbdbd4a998a923d53e3ad28a58528a487cbbc10c2b4127346de5"
+    },
+    "INTEGRATION_CONTINUATION_4.md": {
+      "bytes": 5278,
+      "sha256": "59502f7d89acb6a19965a2e0a14a170c0e1559638c82287c52460e4a5db40dc8"
+    },
+    "INTEGRATION_REMEDIATION.md": {
+      "bytes": 15966,
+      "sha256": "7c05fa521846fb4d9ccf93814238370ce4eef16a7bb6072b3e0d6f3547a0b6a6"
+    },
+    "LICENSE": {
+      "bytes": 1093,
+      "sha256": "a6cbea20b01ec498ce18245beb45d45cb1346e4a2575f4486de2387791410649"
+    },
+    "README.md": {
+      "bytes": 4720,
+      "sha256": "c1b751406da348205bdc8e22b8c9743f6cb0381dceb03b5acc5a9eb0fba14e83"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "bytes": 1344,
+      "sha256": "b41c8ed9de6891c661781a9d873274edd4f9cfa297e22e2735ca7b3d4085d59d"
+    },
+    "audit\\README.md": {
+      "bytes": 2198,
+      "sha256": "0f71b0d5d261d404f28c390e124bbf992888a0c5ba83a5af407cd92235b26b8a"
+    },
+    "audit\\contracts-install-probe.log": {
+      "bytes": 2836,
+      "sha256": "7277e30c99995c0d4d71850542e0556b9f3bdf2791038291dbcd52c10e9baa89"
+    },
+    "audit\\joint-http.log": {
+      "bytes": 1176,
+      "sha256": "1027caa0a4c1dc8b0a76226872504821f1a1240d076d42e416d6317555ce5a2a"
+    },
+    "audit\\joint_http_probe.py": {
+      "bytes": 6964,
+      "sha256": "181e25509043d53fbb291ae34049e4d5a04570d8e0016ae796f0c39bde441e74"
+    },
+    "audit\\lock-fixes.patch": {
+      "bytes": 2678,
+      "sha256": "fde052195d7449c51206af9c51dc8af9285259b102bdbb79cb0f816f479e8d7d"
+    },
+    "audit\\peer-reference\\README.md": {
+      "bytes": 302,
+      "sha256": "bac55f877d77cade667f42e0c553276b9d860607eefc5cc94f84b318a4cce5f1"
+    },
+    "audit\\peer-reference\\packages\\continuum-authorization-contracts\\pyproject.toml": {
+      "bytes": 437,
+      "sha256": "84917348fadee504d93ac78944b2def3b5cec1a5bfa4c4f36a312b2a09b73ac9"
+    },
+    "audit\\peer-reference\\packages\\continuum-authorization-contracts\\src\\authorization_api_v1.py": {
+      "bytes": 4245,
+      "sha256": "ac2530f2970d3ab5954e985f55c5084b23f582fabb81774050c06d2fdd78bfca"
+    },
+    "audit\\peer-reference\\packages\\continuum-authorization-contracts\\src\\interop_v1.py": {
+      "bytes": 9193,
+      "sha256": "f16ab9c7b1271c7754f81a1de8280c1b7d879b333196ea9662deba7df89dafa1"
+    },
+    "audit\\peer-reference\\provenance.json": {
+      "bytes": 845,
+      "sha256": "13a773b945e54bfe8d6a63badd84e1459a8208967bedf709d26b7648a008e7c8"
+    },
+    "audit\\peer-reference\\src\\continuum_observer\\approvals\\client.py": {
+      "bytes": 7830,
+      "sha256": "2fa11c8e68e8688a7166041be5311094fc005e0f826907e0dab1f001104aadcd"
+    },
+    "audit\\peer-reference\\src\\continuum_observer\\approvals\\service.py": {
+      "bytes": 24883,
+      "sha256": "762ae9205f2b900aab95767389222673a36aa2316aa9118eabe12e2e6fe54be4"
+    },
+    "audit\\peer-reference\\src\\continuum_observer\\contracts\\__init__.py": {
+      "bytes": 782,
+      "sha256": "12dd7930c5494eb32f32ba5c87c67498f192ff844f67422def80cadd9c6d98e5"
+    },
+    "audit\\postgres-selector.log": {
+      "bytes": 202,
+      "sha256": "add8688d2fa1588aa0865e80b418a068b9f34e62455aeb0781bbe53e26ee3841"
+    },
+    "audit\\postgres-selector.xml": {
+      "bytes": 484,
+      "sha256": "7874802f2f2cc81c0df0d0d454f52e0078181adf3f2253a68e43e8d4d2c7ef6a"
+    },
+    "audit\\postgres.log": {
+      "bytes": 49058,
+      "sha256": "49b84999030352fce0b94a35cff572fe0d51b0a2b1626b663c0a820eb08b95a0"
+    },
+    "audit\\postgres.xml": {
+      "bytes": 25280,
+      "sha256": "d3346b53c5c922f05ff0d47f8014f802bf755f980a36d07e57aca9bc7b58f670"
+    },
+    "audit\\probes\\test_review_queue_bound.py": {
+      "bytes": 1423,
+      "sha256": "797ede45994162244b00feee0a8bb2ace22da2363aa308c0e843f50e11afa03e"
+    },
+    "audit\\review-queue-probe.log": {
+      "bytes": 218,
+      "sha256": "d45b20fa2f6df4bfcb6b11fc4a3cbf7cda7cc691b63ef05c1e63521dbca17703"
+    },
+    "audit\\sdk-verification.json": {
+      "bytes": 215,
+      "sha256": "e64e0aef1444982e138c309c141a3bfae970860137045f5275c986a0409c775d"
+    },
+    "audit\\source-inventory.json": {
+      "bytes": 6566,
+      "sha256": "70effb37e62722b97124351f78d7e1efdc55706571ccdaa71d14efafddd19b76"
+    },
+    "audit\\suite.log": {
+      "bytes": 1266,
+      "sha256": "bca4b451f1e55154b3ec51a5626e0602938bd7f892c3758b077c4c222a49d982"
+    },
+    "audit\\suite.xml": {
+      "bytes": 20566,
+      "sha256": "39a1a5fe36a2c8658e65c3b5ff8c66998588eba6d1f9027c385d8422cef80d35"
+    },
+    "audit\\windows-lock-check.log": {
+      "bytes": 3196,
+      "sha256": "918f0b859f8c253a313535e87d0ccfd304172fef52c35e7ff1176aee8b2cfdae"
+    },
+    "audit\\windows-runtime-lock-check.log": {
+      "bytes": 2612,
+      "sha256": "62a040fbcf76baf73417d5f00b5af8855a67e02c9879bf3aed35bd00e69d6e51"
+    },
+    "compose.test.yaml": {
+      "bytes": 566,
+      "sha256": "f0a2c4164645f9168005c67fa66e6d408e3bca143cc993a15ad53be8d16ebb38"
+    },
+    "compose.yaml": {
+      "bytes": 1858,
+      "sha256": "968391d62223d3057f5588986778aa21a0a09ab9786e7af2e3cc2cd5c48274ab"
+    },
+    "deploy\\compose.withhuman.yaml": {
+      "bytes": 786,
+      "sha256": "059d266a82904caec92937b02b5c0d027f2cf7e801923ed7d96ec8bc093a6182"
+    },
+    "deploy\\production.env.example": {
+      "bytes": 682,
+      "sha256": "fd26d1858b1588f838bc03019bb1dc9b915f75a3c1e13c6ee1e292467aadf028"
+    },
+    "dist\\continuum_authorization-1.2.2-py3-none-any.whl": {
+      "bytes": 132556,
+      "sha256": "1c844e58504ef7c26b57c79107c701a8f1606e52967726591aff8a60e854e57a"
+    },
+    "dist\\continuum_authorization-1.2.2.tar.gz": {
+      "bytes": 307598,
+      "sha256": "bfb74bf01d22973f90dd2b6ba91af2faf5128e13ccc2e47b4334eaa295b0b2fb"
+    },
+    "dist\\continuum_authorization_contracts-1.2.0-py3-none-any.whl": {
+      "bytes": 29208,
+      "sha256": "f30f8a238046f849462352d1ba61c72fc64453d200d83beda37829ffaa0684c7"
+    },
+    "dist\\continuum_authorization_contracts-1.2.0.tar.gz": {
+      "bytes": 14577,
+      "sha256": "b6b1e39337ce05483a547aa403c60aaaa0f7c1047b37e575dfeec15a64b972b9"
+    },
+    "docs\\INTEGRATION.md": {
+      "bytes": 15168,
+      "sha256": "d2dee5914fa9eb4f2e3bcd1a2e67e857c603486fc2b1b2cbc7f99e9e040f267b"
+    },
+    "docs\\UPSTREAM_NOTES.md": {
+      "bytes": 2917,
+      "sha256": "bb36643065d14b168cd9072e87003d9b93cf59ae7ca61d7ad55daab2fba67ae7"
+    },
+    "docs\\aap.md": {
+      "bytes": 13999,
+      "sha256": "5e1338109c604b88a14628d081e232187e81a505a4e7e87b526bb9ceb7c95051"
+    },
+    "docs\\architecture.md": {
+      "bytes": 6918,
+      "sha256": "e660a33bee0410f58f05f985b8f3abda45d201fdb5a7eb903cac6196d85408da"
+    },
+    "docs\\continuum.md": {
+      "bytes": 13698,
+      "sha256": "a3c2bb239ee1745add270abfff4083db4306f6ef5b5fa6a86324b0c11225dbba"
+    },
+    "docs\\openapi.json": {
+      "bytes": 158254,
+      "sha256": "d6d44529b1d996dcb51a2efe20374970e94bc93d5b21b00bf7c32e55161e0f1a"
+    },
+    "docs\\operations.md": {
+      "bytes": 14356,
+      "sha256": "7f28c732f51ec986574432d34867b9a66cc9d478bf01781b45918c84da1d0033"
+    },
+    "docs\\quickstart.md": {
+      "bytes": 5371,
+      "sha256": "4dcb1af78719296eb8809c4f19898caa336cc3145f560af2bb87b1a0604736d3"
+    },
+    "docs\\reference-provenance.json": {
+      "bytes": 6453,
+      "sha256": "d8322e9e569b9fc51a06362d7c813d793efa66670c3a7f84278d45889c7d1a13"
+    },
+    "docs\\specification\\01-policy-and-contracts.md": {
+      "bytes": 6275,
+      "sha256": "5860a3e9dd870c688badbb38e07537b8776cee40681f2d8b4d279cd5c9576a1f"
+    },
+    "docs\\specification\\02-continuum-and-harness.md": {
+      "bytes": 8157,
+      "sha256": "44fb5f51006c44be81f1177cc4ce7d5b77b85177f542ebc37686ce59484bf2c0"
+    },
+    "docs\\specification\\03-providers-and-aap.md": {
+      "bytes": 6891,
+      "sha256": "3f0c61b0bddb0447d757d8d040dddeb6b0497df41c116d38846c2a42260571f3"
+    },
+    "docs\\specification\\04-storage-api-and-operations.md": {
+      "bytes": 6783,
+      "sha256": "48b914f4207b438e0ceae92050ca918803d7f77aef16a40e03cfa7e7d6b757c1"
+    },
+    "docs\\specification\\05-implementation-and-acceptance.md": {
+      "bytes": 6931,
+      "sha256": "3990e008339b9d6645dce28a87aceb9d86c5bacef8ee2b3b493a06ce3c829a5b"
+    },
+    "docs\\specification\\REQUIREMENTS.md": {
+      "bytes": 4961,
+      "sha256": "80373819623f4bbe91bb0160f160b1639ed89845e16ddcf89abc92ddf0554df2"
+    },
+    "docs\\test-results.xml": {
+      "bytes": 25975,
+      "sha256": "00612b89698acc3126be645fa026fb4f66ced39785c4e848a22690ddc1215a14"
+    },
+    "docs\\traceability.md": {
+      "bytes": 6986,
+      "sha256": "38e3e68240922c31b18528b675ff4dcb3442486313698cb84ce2ea07b0f2b62d"
+    },
+    "docs\\validation-results.json": {
+      "bytes": 1559,
+      "sha256": "8e17f10147232729127a52af77f7b95ac72561058fdc78edc4d0eef47e7d2f7f"
+    },
+    "docs\\validation.md": {
+      "bytes": 10124,
+      "sha256": "ca2f8ef79fe4b5287322e6457f795e5480e09a1bba859f625658fa6716bfcf2b"
+    },
+    "examples\\aap_finite.py": {
+      "bytes": 4089,
+      "sha256": "bd1dc06cab2453533c03d7ec9d82719160c2621ff6c9543d24d9df5b2724b6ca"
+    },
+    "examples\\continuum_demo_support.py": {
+      "bytes": 5341,
+      "sha256": "b9b2346487f1e1a919565bf05eedf4f8fdf3996a615069b6a761df13388b698a"
+    },
+    "examples\\continuum_pending_demo.py": {
+      "bytes": 5446,
+      "sha256": "38a1da17185c05fb1488a30a1a0ecb5e68c34a8752c4c5910c9cfda366312af1"
+    },
+    "examples\\continuum_review_demo.py": {
+      "bytes": 4490,
+      "sha256": "2c9616fd275ca2129c86b710ea1e4ebe781f6e7e43205e0cb9fe90f99ec263ba"
+    },
+    "examples\\continuum_revocation_demo.py": {
+      "bytes": 265,
+      "sha256": "f1482b3b8021c003528f8afcd5b9553f1a047d316c9f80bb618e715f22e2cac6"
+    },
+    "examples\\harness_guard_demo.py": {
+      "bytes": 6167,
+      "sha256": "193def97dcec8445004278135f30a3a5f168f7e6729462f8a52f7489e1dfd34a"
+    },
+    "examples\\observer_client.py": {
+      "bytes": 1968,
+      "sha256": "696c6401de6d1a42625200dc2f06e8a9b88d59180e33bc65e6e18dc5e1985ee8"
+    },
+    "examples\\observer_promotion_demo.py": {
+      "bytes": 4638,
+      "sha256": "9f82274ed7aec157ddfd804743d949b9d53ceec78bec7ca34918be2c9a84a9d0"
+    },
+    "packages\\contracts\\BASELINE_AMENDMENTS.md": {
+      "bytes": 3822,
+      "sha256": "ba51829163527aae4d49c29ea110846fe9484377546e6ad2b5f5d4bd301f2f44"
+    },
+    "packages\\contracts\\INTEROP_BASELINE.json": {
+      "bytes": 495,
+      "sha256": "2af859816564df2592fddf44cda0ed00acfffe9cf487a11a3e99846efefdcdce"
+    },
+    "packages\\contracts\\README.md": {
+      "bytes": 1044,
+      "sha256": "a2a9a9899389e042b3cda90b3be1b3833264d62f098a65558e6ee4dd0ee70949"
+    },
+    "packages\\contracts\\examples\\action.json": {
+      "bytes": 1275,
+      "sha256": "0e39c468a26a49d4ccf44e7f9dd86c34749c0dc650625dda181632fcec7ca83e"
+    },
+    "packages\\contracts\\examples\\pending_receipt.json": {
+      "bytes": 249,
+      "sha256": "2b34e667951b94aaad54aaa319fa4e920a69d1003c84987e459a0766b7c488aa"
+    },
+    "packages\\contracts\\examples\\tool_action.json": {
+      "bytes": 1256,
+      "sha256": "45bcc75017538a52bdb8ba00667070bebb17ce2ba24e0990a044637d001b5150"
+    },
+    "packages\\contracts\\examples\\wire_golden.json": {
+      "bytes": 1289,
+      "sha256": "df2f61ea585d4c7c0d648f57ac88d8eae0f4ff8cfab4c221bcd3581b480e92c8"
+    },
+    "packages\\contracts\\pyproject.toml": {
+      "bytes": 763,
+      "sha256": "5de7a5dcc772f9c7a98ab28ea4707f0951b848565646f29dc06a3865a23d046d"
+    },
+    "packages\\contracts\\schemas\\ActionEnvelope.schema.json": {
+      "bytes": 11010,
+      "sha256": "72b1ee01639d791dcf372e7ad09ea5de263961e0978b38f4e22969f78a71e1bf"
+    },
+    "packages\\contracts\\schemas\\ActionPage.schema.json": {
+      "bytes": 6334,
+      "sha256": "fc9d52b7ad5d1db98d7378644bbf8210e4654d543ac76407e8d29140e252d3c3"
+    },
+    "packages\\contracts\\schemas\\ActionReceipt.schema.json": {
+      "bytes": 5001,
+      "sha256": "984c76d73cf2a54bd82de7c138165ef78a093711ead0eb8208b70a03ddc9e8a7"
+    },
+    "packages\\contracts\\schemas\\Actor.schema.json": {
+      "bytes": 1387,
+      "sha256": "f53075d7fbe5e71004c74a6254aa405f09da3ddc4a2eff3a90a3b4cbd4a836f8"
+    },
+    "packages\\contracts\\schemas\\ApprovalDecision.schema.json": {
+      "bytes": 2601,
+      "sha256": "54cb1dfd78c4e5e3452527e3651c31b3197e3af013b1f6adeb2ad1b0d1c77c0c"
+    },
+    "packages\\contracts\\schemas\\ArtifactRef.schema.json": {
+      "bytes": 943,
+      "sha256": "d7bb8e248194fc966b733467b9863e705d4c1f405a00c4f6c6f5544175433502"
+    },
+    "packages\\contracts\\schemas\\ClaimReceipt.schema.json": {
+      "bytes": 1436,
+      "sha256": "aa6cd82e5a20a6a972283c5b2138dafdc02d6c896a4de5c584eb02c619090496"
+    },
+    "packages\\contracts\\schemas\\ClaimRequest.schema.json": {
+      "bytes": 931,
+      "sha256": "2b0acd2c9c10cbc8fe34558bf3ab8e1a2d4607d792417766a83063b3f840fdc9"
+    },
+    "packages\\contracts\\schemas\\DispatchStartReceipt.schema.json": {
+      "bytes": 1726,
+      "sha256": "64b1ec557279840f80163278062e63d8626a0f140af4b1fe18446b9fa328146e"
+    },
+    "packages\\contracts\\schemas\\ErrorResponse.schema.json": {
+      "bytes": 1067,
+      "sha256": "cb8f54609ab97530b99e8f71ce9aea1260196d0fb3f26c42e691286d014a5854"
+    },
+    "packages\\contracts\\schemas\\ExecutionReceipt.schema.json": {
+      "bytes": 2714,
+      "sha256": "0d00feffe48f4fcf48d628609d81ee63f513545d51981789a467f67bce09f70a"
+    },
+    "packages\\contracts\\schemas\\OperationContext.schema.json": {
+      "bytes": 7254,
+      "sha256": "77c1c10e7d39d4268f8d6aea6695352b6704a53c0728cb784615b2499f64e16a"
+    },
+    "packages\\contracts\\schemas\\OperationReceipt.schema.json": {
+      "bytes": 2416,
+      "sha256": "6b90fca338db9b391db3bdf2bbc1ebcef2f7ff7e293b903c6a573a4306feec29"
+    },
+    "packages\\contracts\\schemas\\ProviderCapabilities.schema.json": {
+      "bytes": 816,
+      "sha256": "04be69110a39432e684b2a8f683a41e01bcb6adcd52f07a4607b708a0dbcd38b"
+    },
+    "packages\\contracts\\schemas\\ReviewCommand.schema.json": {
+      "bytes": 1010,
+      "sha256": "d08a189aa43bc60342999613a6367e3b5fd001321216425862fe90bccd802983"
+    },
+    "packages\\contracts\\schemas\\RunLink.schema.json": {
+      "bytes": 3773,
+      "sha256": "64cdb72501ab1e00a53f33fdaa62530223a80908e6bddb01d096ed7dd8d56f4a"
+    },
+    "packages\\contracts\\schemas\\StrictModel.schema.json": {
+      "bytes": 108,
+      "sha256": "ce5340cf6c6d9caaa1ccd12c72554856066cdcd38a9d443d98b3f1f856ee9311"
+    },
+    "packages\\contracts\\src\\continuum_authorization_contracts\\__init__.py": {
+      "bytes": 166,
+      "sha256": "e97a75df1b81d75f3833c8c976ffcf09273934abb4927529877a61db19e4406a"
+    },
+    "packages\\contracts\\src\\continuum_authorization_contracts\\authorization_api_v1.py": {
+      "bytes": 8292,
+      "sha256": "41dd56a0c773aff86c3acfe04b407caf967ea30c863b6580e002dafd5b670234"
+    },
+    "packages\\contracts\\src\\continuum_authorization_contracts\\interop_v1.py": {
+      "bytes": 9193,
+      "sha256": "f16ab9c7b1271c7754f81a1de8280c1b7d879b333196ea9662deba7df89dafa1"
+    },
+    "pyproject.toml": {
+      "bytes": 2221,
+      "sha256": "f7258bf3fa6f20af47a8d7e953b6c7648e4af254aee5f57ca486e5e5c270c7cf"
+    },
+    "requirements-runtime.in": {
+      "bytes": 364,
+      "sha256": "6134763401ca98145d22a23ab53de2b9bf362f82ab0c58e53926e9716fdc3eb4"
+    },
+    "requirements-runtime.lock": {
+      "bytes": 62006,
+      "sha256": "c4f25211ebff044c52867ac619387f4e2f4c6dca9e67e1874befb7f19bd578a1"
+    },
+    "requirements.in": {
+      "bytes": 495,
+      "sha256": "e4869c334f1bed6039bbb4fe743183e735bfc10b2d3f5cab3875e63da773e809"
+    },
+    "requirements.lock": {
+      "bytes": 71091,
+      "sha256": "ad3a7a5202e28c4296c40890397179567f4f358d63a8778d2ee93cb5ed8ebccd"
+    },
+    "scripts\\export_openapi.py": {
+      "bytes": 1193,
+      "sha256": "f6bf962ad7273f09c1ecc5629cc48ffcd975b04cf682e5fbbfb019518cb63497"
+    },
+    "scripts\\export_schemas.py": {
+      "bytes": 1685,
+      "sha256": "f4d1cfaa69e792c940372d83d2858a85ff050837f71f02bffa57c283ac92d0ba"
+    },
+    "scripts\\package_release.py": {
+      "bytes": 3137,
+      "sha256": "a039430de26db729fb822cd4f17238ef525f88747566fea3791cdb1cf56bf4eb"
+    },
+    "scripts\\verify_release.py": {
+      "bytes": 7663,
+      "sha256": "739240230091a8c008db159f72c46003f9334b1b37d09c2f422cbce5454c9314"
+    },
+    "src\\continuum_authorization\\__init__.py": {
+      "bytes": 97,
+      "sha256": "dac09e2599dc681d41bed44839ad17faaec1c9db626cde1cf5d53f9a595495b1"
+    },
+    "src\\continuum_authorization\\adapters\\__init__.py": {
+      "bytes": 247,
+      "sha256": "7a2b617c7e9667964012615ade9c43d75bde04e4f23631026078f040e76b0a00"
+    },
+    "src\\continuum_authorization\\adapters\\continuum.py": {
+      "bytes": 29725,
+      "sha256": "3182f691db6d0f62de41a792d31a47c5c1d9e2425b74b26d49aea3fe010e51f9"
+    },
+    "src\\continuum_authorization\\adapters\\continuum_testing.py": {
+      "bytes": 3637,
+      "sha256": "928328447a3ae3c62c5f6b646340762eee53870b28d8e7b47124ad92c3128c85"
+    },
+    "src\\continuum_authorization\\adapters\\harness.py": {
+      "bytes": 13159,
+      "sha256": "59b58ff733b55c8399e91dee93670a479d85e6643ccdc2459bb8abcc38cecae6"
+    },
+    "src\\continuum_authorization\\adapters\\remote.py": {
+      "bytes": 11814,
+      "sha256": "d4c420fbe456bc63cf8d4fd3018267fc3bf4b9fc38f7e8951879dc9e4c9b4baf"
+    },
+    "src\\continuum_authorization\\adapters\\resolution.py": {
+      "bytes": 10666,
+      "sha256": "7a04594398829da69a4748f85d5e7c13e980bf2e88664e5d2cc2201b0bcc141b"
+    },
+    "src\\continuum_authorization\\api\\__init__.py": {
+      "bytes": 71,
+      "sha256": "35e7f720950615a77c7c279d64001fd1e1c3f4c9bb3b645f8b6d2b428043eaf1"
+    },
+    "src\\continuum_authorization\\api\\app.py": {
+      "bytes": 25838,
+      "sha256": "9072e215debdd4a2fe4c475e50c694747ae57c6cc9351ebb7fbbca7ec1dbfbcd"
+    },
+    "src\\continuum_authorization\\api\\auth.py": {
+      "bytes": 8241,
+      "sha256": "6372e37372e53574ea8a0e89a53e46300be44059f206bd2c2c611993a2f82973"
+    },
+    "src\\continuum_authorization\\api\\middleware.py": {
+      "bytes": 5393,
+      "sha256": "1b50f337f33b9aa1b84a3acd536e65f67a91dd6d133ec1fd47e4fc326ebde7f9"
+    },
+    "src\\continuum_authorization\\api\\models.py": {
+      "bytes": 3450,
+      "sha256": "502c505b3544bc618c349d830eba18c1dc1ef7d4aee3502a51f2f5c5e84adbc9"
+    },
+    "src\\continuum_authorization\\claims\\__init__.py": {
+      "bytes": 187,
+      "sha256": "37f50d8e1495240fd7b1f931dab4b1803e85b77a59b8e015a4b94454a9c980a4"
+    },
+    "src\\continuum_authorization\\claims\\host.py": {
+      "bytes": 5742,
+      "sha256": "f4b300eeb821f12d2ecd5b99cf6d2d5c95094c4fa46a48440a8800529fea11e9"
+    },
+    "src\\continuum_authorization\\cli\\__init__.py": {
+      "bytes": 93,
+      "sha256": "5f64dcf21245025a4b7a4ad2524315fb4ee1dabd9cd266178bfbe31557ea7a0a"
+    },
+    "src\\continuum_authorization\\cli\\main.py": {
+      "bytes": 7832,
+      "sha256": "d74eaa2b60d95a076675b09ba4b22a3ef01f09562643bc427bcf6e88d692b057"
+    },
+    "src\\continuum_authorization\\config.py": {
+      "bytes": 2446,
+      "sha256": "28f5cae59521549aefd2bc1b567b7f9aef6e7f538a3c7d8319a473eeb7bcf5e4"
+    },
+    "src\\continuum_authorization\\contracts\\__init__.py": {
+      "bytes": 140,
+      "sha256": "d5808f371c5a4374b28f940b9781a93f64861cbcd075da9dca3f14bdb6158b4d"
+    },
+    "src\\continuum_authorization\\development.py": {
+      "bytes": 8833,
+      "sha256": "9a82358ec04df3719e23cc56917a504548fc31fab9f5bc144c99927bc3be8da5"
+    },
+    "src\\continuum_authorization\\errors.py": {
+      "bytes": 918,
+      "sha256": "400272a1e74facd9485ed7eb2116306644cce113e8247190caad667b507fd37e"
+    },
+    "src\\continuum_authorization\\identity.py": {
+      "bytes": 3283,
+      "sha256": "fe12c6a9457ea40cd1f2dcca4bf3c9f71a547fbfd828a768e4d46b6c1ee6b0b4"
+    },
+    "src\\continuum_authorization\\notifications\\__init__.py": {
+      "bytes": 89,
+      "sha256": "f73a5138fbe610522a43aa0434ff0b865243ea9f5c29f4b4a7309122724368e8"
+    },
+    "src\\continuum_authorization\\notifications\\routes.py": {
+      "bytes": 2691,
+      "sha256": "4c3f7211a1596d898e63cc571796543fac649edc3a6c62c69f37e495df2f0142"
+    },
+    "src\\continuum_authorization\\persistence\\__init__.py": {
+      "bytes": 121,
+      "sha256": "bacbf1a4d4f55334f0770bf5d373e341743f5d4af6ba8ceca157b98f1ee9f476"
+    },
+    "src\\continuum_authorization\\persistence\\database.py": {
+      "bytes": 9120,
+      "sha256": "172736a6190867b77f9680cc0ccfaeee862246531fe0e53b7e86380a6fb1121f"
+    },
+    "src\\continuum_authorization\\persistence\\migrations\\__init__.py": {
+      "bytes": 45,
+      "sha256": "4876585a89701749ee54ab849ac4ddec4e2a52d27c4e1e073d2fa9c4805ca961"
+    },
+    "src\\continuum_authorization\\persistence\\migrations\\env.py": {
+      "bytes": 910,
+      "sha256": "ee9180644a09270f666ca676933c476d60b419fdd1f66ac3e2ad4f490843aeea"
+    },
+    "src\\continuum_authorization\\persistence\\migrations\\schema_v1.py": {
+      "bytes": 15016,
+      "sha256": "34d298f25191abf4a9852efc03f874fae200fcb23e4ed781885d665830a5f1d8"
+    },
+    "src\\continuum_authorization\\persistence\\migrations\\versions\\0001_initial.py": {
+      "bytes": 573,
+      "sha256": "627d06cabad9df511674cd6a981117890bd0e5a84c7164f166008c0dc9ed5e5b"
+    },
+    "src\\continuum_authorization\\persistence\\migrations\\versions\\0002_worker_indexes.py": {
+      "bytes": 812,
+      "sha256": "22b82888f5f341f22dee792576ca7eb370dbecfcb0b117e880ee8f0ada675d85"
+    },
+    "src\\continuum_authorization\\persistence\\models.py": {
+      "bytes": 15348,
+      "sha256": "7e4cf95211a20240d44d0ffdd400d3e0f3d64207489e911f9450a32e6e9e8dee"
+    },
+    "src\\continuum_authorization\\policies\\__init__.py": {
+      "bytes": 261,
+      "sha256": "9747f7f725d11eeac3a43f02033a668821b656b7d3c88d61a71ada1a06f94d93"
+    },
+    "src\\continuum_authorization\\policies\\engine.py": {
+      "bytes": 6343,
+      "sha256": "c4f4a640670d9bb26539b5a9b61fe6f41ae9a3b425550c66fd6d050db38867b5"
+    },
+    "src\\continuum_authorization\\policies\\models.py": {
+      "bytes": 4003,
+      "sha256": "53a0c545af46a3636b3407622b32839fdbe8cea81139c2bf5602439babbfe78c"
+    },
+    "src\\continuum_authorization\\providers\\AAP-LICENSE.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "src\\continuum_authorization\\providers\\__init__.py": {
+      "bytes": 959,
+      "sha256": "ef243ba92ed0e89ae570da5cf23fade576b89ab1bff7181c7eb74da759d63fdd"
+    },
+    "src\\continuum_authorization\\providers\\aap.py": {
+      "bytes": 15272,
+      "sha256": "2969d57776cd410095b132fc081acff22cafed5b4901c2898aed74028c636cb0"
+    },
+    "src\\continuum_authorization\\providers\\aap_openapi.yaml": {
+      "bytes": 53463,
+      "sha256": "8d44a5591b16321192e398606d50da6476636cf2d453244f00279a9f9c3fca58"
+    },
+    "src\\continuum_authorization\\providers\\errors.py": {
+      "bytes": 935,
+      "sha256": "f111164cf9a62885511459ebd2dc520ee6c98c0f70ec8e659a4b0c31c9814ede"
+    },
+    "src\\continuum_authorization\\providers\\http.py": {
+      "bytes": 10907,
+      "sha256": "30925666dff2069af7759ab05000592195ac0c3c9d33940e96df93968dd8ed93"
+    },
+    "src\\continuum_authorization\\providers\\journal.py": {
+      "bytes": 16460,
+      "sha256": "212da8bd29f69b919562373e671e6ec45071015fb5e65bb02e4777fea742c842"
+    },
+    "src\\continuum_authorization\\providers\\local.py": {
+      "bytes": 2742,
+      "sha256": "87514bf0c32ed56307ea852c3757b0424a0bb5529879df7ddf8d9bb6e1c1a7ad"
+    },
+    "src\\continuum_authorization\\providers\\models.py": {
+      "bytes": 7047,
+      "sha256": "814a40f3d8bdb8fe29784b5134c3ce04fa3cf440c56cf6ec6a37b9afaccae47d"
+    },
+    "src\\continuum_authorization\\providers\\registry.py": {
+      "bytes": 26302,
+      "sha256": "6a83cd871618b2a10ba2aa143a546e48b9f9e59bac9a73123fe2ee54f250759c"
+    },
+    "src\\continuum_authorization\\providers\\webhooks.py": {
+      "bytes": 6266,
+      "sha256": "dbbaa018d1d5402cf69405b84135b28aeabe0a39cfd29e770bfca49727858255"
+    },
+    "src\\continuum_authorization\\reviews\\__init__.py": {
+      "bytes": 152,
+      "sha256": "ccf002a8a755e44a4e253c77b075f1c23f77ac657cf33c183266c28cdd811244"
+    },
+    "src\\continuum_authorization\\reviews\\evidence.py": {
+      "bytes": 2999,
+      "sha256": "4c6387f4ca3d1de3ece80a497ef7d6a76fda282f62ad3e1990c03c1ed3ebe7fd"
+    },
+    "src\\continuum_authorization\\reviews\\models.py": {
+      "bytes": 1265,
+      "sha256": "676816221199da18530ffa4ba0dff2abe3e13a9700c324d808bc6778f35c99b9"
+    },
+    "src\\continuum_authorization\\secrets.py": {
+      "bytes": 907,
+      "sha256": "6da26b554e8a1faa14557fe8f07d818cf51f35b7990a452c79c9372e35dd107e"
+    },
+    "src\\continuum_authorization\\service.py": {
+      "bytes": 108455,
+      "sha256": "02a7dbf014865497f59d6054228cf1de4ed9ec5b1e6f47d5005b1efbb4dbb21b"
+    },
+    "src\\continuum_authorization\\ui\\app.js": {
+      "bytes": 8609,
+      "sha256": "b3e4c9cc6a703170db33d61bca33308dcece5f3d197676a3df1ffa943185c139"
+    },
+    "src\\continuum_authorization\\ui\\index.html": {
+      "bytes": 3295,
+      "sha256": "594a9f782dc07391219721507b354aa187775ea89817c0faaed8af1ac0df66fe"
+    },
+    "src\\continuum_authorization\\ui\\style.css": {
+      "bytes": 3721,
+      "sha256": "4150903e9bd1753ce7a447f80e97536a10a652e0fc6119669954303cd8980045"
+    },
+    "src\\continuum_authorization\\workers\\__init__.py": {
+      "bytes": 75,
+      "sha256": "d88e4658fbf5843ea452cce572e81d45589a0a511cb8682178bce2e89134ff23"
+    },
+    "src\\continuum_authorization\\workers\\runner.py": {
+      "bytes": 8549,
+      "sha256": "acf25cdb4f4227b39d3b9ffd48afa525bcf5435302c2447b6aadf83478da4f13"
+    },
+    "tests\\adapter_fixtures.py": {
+      "bytes": 4540,
+      "sha256": "abfb8ff177b174b1a5d27f2ef0f6a31e3aef8aaa68d8b11be577a19e8e8afa73"
+    },
+    "tests\\conftest.py": {
+      "bytes": 1705,
+      "sha256": "5ba025b243d93df1d64517b922b5fad7c43deb66b6fd798782a65723349dd02a"
+    },
+    "tests\\js\\review_queue_harness.cjs": {
+      "bytes": 10063,
+      "sha256": "3311744cd02ab8acb22cbd825a93d498040882237233f61da2bb343fda85f199"
+    },
+    "tests\\test_aap_provider.py": {
+      "bytes": 36814,
+      "sha256": "b73f09e2b116c1a7cff423b57cd02a1911ea5992457e8ba7f1cff169c4d7138d"
+    },
+    "tests\\test_aap_webhooks.py": {
+      "bytes": 9006,
+      "sha256": "c828e4f05446092aed979767aa0df6505a8dbe6ce0085d05f84e166e310905bc"
+    },
+    "tests\\test_api.py": {
+      "bytes": 16647,
+      "sha256": "870b79657903a30ef717f0a110e755db7696c485510dc4d409655ae1e2a837da"
+    },
+    "tests\\test_authorization_contracts.py": {
+      "bytes": 1534,
+      "sha256": "ae6e7b7ad0324e19628a57e7df995ae35e4fdd522e3f4ca26d948434c4b81b0e"
+    },
+    "tests\\test_cli.py": {
+      "bytes": 1402,
+      "sha256": "92a72488894c7c2becb9fe2ab2772bdbd1f1a2b59b80e4f18f4c8b965b4c77a2"
+    },
+    "tests\\test_continuum_adapter.py": {
+      "bytes": 24394,
+      "sha256": "f030e57bd0fc3d9b13c3e02381e92d64e813b200fa03ff82aaf7aeb3d0551a26"
+    },
+    "tests\\test_contracts_distribution.py": {
+      "bytes": 8237,
+      "sha256": "36197839f1245c0f65fd4b8216238dfeacc0a7bf608199183db9741338d48929"
+    },
+    "tests\\test_core_postgres.py": {
+      "bytes": 8697,
+      "sha256": "f5f0ea55a73ae49d5441e648ddfae9a2d3e54394942d85398ee9a4ac34e100ea"
+    },
+    "tests\\test_core_service.py": {
+      "bytes": 55116,
+      "sha256": "a70d4f584c9da4afd14ad8a010fa6afb0d4cf3c9538ff8737d24e58d03054976"
+    },
+    "tests\\test_harness_guard.py": {
+      "bytes": 6744,
+      "sha256": "93bb1a7c5955e3857253d27189d644a129a4770b01d7e11609c11b4f0dcdcc1d"
+    },
+    "tests\\test_observer_client_profile.py": {
+      "bytes": 5897,
+      "sha256": "18b4b6a4194dcdb0915e8d38576195835274ccd45002f06672fec847b4fdbe9e"
+    },
+    "tests\\test_observer_orchestration.py": {
+      "bytes": 19529,
+      "sha256": "2963d441a0bd9f419ef68fd97de6a87c6accfc2aae8d6336b4f3065565d74f0e"
+    },
+    "tests\\test_remote_adapter.py": {
+      "bytes": 21375,
+      "sha256": "f10f86ae04049eafe0cbf16aad76d53aad2d969a82e726ba6bde936d01b8301a"
+    },
+    "tests\\test_review_ui_concurrency.py": {
+      "bytes": 3272,
+      "sha256": "c95d3e5c27127cff77c0815af5b79db52cc066a61c338b7ed40346ef31377f7c"
+    },
+    "tests\\test_wire_contract.py": {
+      "bytes": 3002,
+      "sha256": "9aeea1c40ff6a09ae3d55aa571067e9d1b1552d886a8226ced345bb3828051c1"
+    },
+    "tests\\test_workers.py": {
+      "bytes": 4284,
+      "sha256": "5f410c6ffbee19794bf16043709981f264f6b15014decea111581a142d410a08"
+    }
+  },
+  "project": "continuum-authorization",
+  "version": "1.2.2"
+}

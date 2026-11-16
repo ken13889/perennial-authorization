@@ -1,0 +1,9 @@
+{
+  "request_id": "approval_demo",
+  "action_sha256": "3642b837f9f3330468fbb7f6ad32844d1bdd8236f0271bd7964e03a9499221ae",
+  "revision": 1,
+  "state": "pending",
+  "decision": null,
+  "execution_state": "not_started",
+  "review_url": null
+}

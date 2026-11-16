@@ -1,0 +1,395 @@
+{
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Agent instance identity where applicable.",
+          "title": "Agent Id"
+        },
+        "owner_id": {
+          "description": "Authoritative tenant/owner scope.",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "principal_id": {
+          "description": "Authenticated human/service/agent principal, supplied by trusted host.",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "title": "Principal Id",
+          "type": "string"
+        },
+        "role": {
+          "description": "Trusted purpose classification; never accepted from a model claim.",
+          "enum": [
+            "application",
+            "evaluation_trial",
+            "observer",
+            "service",
+            "human"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "principal_id",
+        "owner_id",
+        "role"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "description": "Opaque retained artifact identity; not a presigned URL.",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "byte_size": {
+          "description": "Artifact size in bytes.",
+          "minimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "media_type": {
+          "description": "Content media type.",
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "Digest of exact artifact bytes.",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "media_type",
+        "byte_size"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "RunLink": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Comparable benchmark case.",
+          "title": "Case Id"
+        },
+        "conversation_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Continuum conversation ID.",
+          "title": "Conversation Id"
+        },
+        "environment_id": {
+          "description": "SDK/database deployment identity; disambiguates restored SDK IDs.",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+          "title": "Environment Id",
+          "type": "string"
+        },
+        "execution_key": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SDK stable execution key, if applicable.",
+          "title": "Execution Key"
+        },
+        "experiment_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Experiment grouping ID.",
+          "title": "Experiment Id"
+        },
+        "message_id": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Durable message boundary if known.",
+          "title": "Message Id"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Continuum run ID.",
+          "title": "Run Id"
+        },
+        "sdk_authorization_request_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SDK deferral identity.",
+          "title": "Sdk Authorization Request Id"
+        },
+        "tool_call_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Model tool-call ID, if applicable.",
+          "title": "Tool Call Id"
+        },
+        "trial_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Independent trial identity.",
+          "title": "Trial Id"
+        }
+      },
+      "required": [
+        "environment_id"
+      ],
+      "title": "RunLink",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action_kind": {
+      "description": "Registered operation, e.g. candidate.promote or tool.dispatch.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Action Kind",
+      "type": "string"
+    },
+    "actor": {
+      "$ref": "#/$defs/Actor",
+      "description": "Trusted requesting principal."
+    },
+    "candidate_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Exact candidate manifest digest for candidate actions.",
+      "title": "Candidate Sha256"
+    },
+    "contract_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "description": "Cross-project wire version.",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "evidence": {
+      "default": [],
+      "description": "Immutable evidence accessible to authorized reviewer.",
+      "items": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "expected_target_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Compare-and-set precondition; mandatory for promotion.",
+      "title": "Expected Target Revision"
+    },
+    "payload": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "description": "Validated exact arguments; action-specific registered schema required.",
+      "title": "Payload",
+      "type": "object"
+    },
+    "payload_schema_sha256": {
+      "description": "Registered argument schema digest.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Payload Schema Sha256",
+      "type": "string"
+    },
+    "policy_revision": {
+      "description": "Policy evaluated at request time; executor also checks current permissions.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Policy Revision",
+      "type": "string"
+    },
+    "request_id": {
+      "description": "Caller-generated stable identity scoped to owner; different content conflicts.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "review_deadline": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Null means unlimited review time; no automatic approval.",
+      "title": "Review Deadline"
+    },
+    "run": {
+      "$ref": "#/$defs/RunLink",
+      "description": "Causal link and environment identity."
+    },
+    "target_environment": {
+      "description": "Exact destination, including production/test identity.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Target Environment",
+      "type": "string"
+    },
+    "target_id": {
+      "description": "Exact resource being acted on.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Target Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "action_kind",
+    "actor",
+    "run",
+    "target_id",
+    "target_environment",
+    "payload",
+    "payload_schema_sha256",
+    "policy_revision"
+  ],
+  "title": "ActionEnvelope",
+  "type": "object"
+}

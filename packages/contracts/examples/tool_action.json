@@ -1,0 +1,44 @@
+{
+  "contract_version": "1.0",
+  "request_id": "approval_tool_demo",
+  "action_kind": "tool.dispatch",
+  "actor": {
+    "principal_id": "observer_demo",
+    "owner_id": "owner_demo",
+    "role": "evaluation_trial",
+    "agent_id": "trial_agent"
+  },
+  "run": {
+    "environment_id": "trial_demo",
+    "conversation_id": "conv_trial",
+    "run_id": "run_trial",
+    "message_id": null,
+    "tool_call_id": "call_1",
+    "execution_key": "exec_1",
+    "sdk_authorization_request_id": "authz_1",
+    "experiment_id": "exp_demo",
+    "case_id": "case_extract",
+    "trial_id": "trial_candidate_0"
+  },
+  "target_id": "fixture_document",
+  "target_environment": "trial_demo",
+  "expected_target_revision": null,
+  "payload": {
+    "tool": "extract",
+    "arguments": {
+      "document": "doc_fixture"
+    }
+  },
+  "payload_schema_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "candidate_sha256": null,
+  "evidence": [
+    {
+      "artifact_id": "artifact_fixture",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "media_type": "application/json",
+      "byte_size": 128
+    }
+  ],
+  "policy_revision": "policy_1",
+  "review_deadline": null
+}

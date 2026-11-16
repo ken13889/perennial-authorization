@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action_sha256": {
+      "description": "Approved exact action digest.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Action Sha256",
+      "type": "string"
+    },
+    "execution_id": {
+      "description": "One authorized exact effect attempt.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "provider_consumption_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "AAP consumption proof reference if provider selected.",
+      "title": "Provider Consumption Id"
+    },
+    "request_id": {
+      "description": "Approved action.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "state": {
+      "description": "Includes upstream consume/reconciliation status.",
+      "enum": [
+        "prepared",
+        "claimed",
+        "blocked",
+        "uncertain"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "execution_id",
+    "action_sha256",
+    "state"
+  ],
+  "title": "ClaimReceipt",
+  "type": "object"
+}

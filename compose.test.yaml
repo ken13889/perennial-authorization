@@ -1,0 +1,15 @@
+name: continuum-authorization-test
+services:
+  postgres-test:
+    image: ${POSTGRES_IMAGE:?Set a verified PostgreSQL image digest for the disposable test service}
+    environment:
+      POSTGRES_DB: authorization_test
+      POSTGRES_USER: authorization_test
+      POSTGRES_PASSWORD: ${AUTH_TEST_DB_PASSWORD:?Set a disposable test password}
+    ports: [127.0.0.1:55432:5432]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U authorization_test -d authorization_test"]
+      interval: 2s
+      timeout: 2s
+      retries: 30

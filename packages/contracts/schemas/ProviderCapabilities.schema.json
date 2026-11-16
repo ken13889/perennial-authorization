@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "supports_authenticated_notifications": {
+      "description": "Can authenticate decision notifications.",
+      "title": "Supports Authenticated Notifications",
+      "type": "boolean"
+    },
+    "supports_nonexpiring_review": {
+      "description": "Can preserve an actual pending review indefinitely.",
+      "title": "Supports Nonexpiring Review",
+      "type": "boolean"
+    },
+    "supports_polling": {
+      "description": "Can reconcile decisions without webhook delivery.",
+      "title": "Supports Polling",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "supports_nonexpiring_review",
+    "supports_polling",
+    "supports_authenticated_notifications"
+  ],
+  "title": "ProviderCapabilities",
+  "type": "object"
+}

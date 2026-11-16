@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action_sha256": {
+      "description": "Digest displayed to reviewer; checked against immutable action.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Action Sha256",
+      "type": "string"
+    },
+    "decision": {
+      "description": "Human review choice; reviewer identity is transport-derived.",
+      "enum": [
+        "approved",
+        "denied"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "expected_revision": {
+      "description": "Review CAS precondition.",
+      "minimum": 1,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "reason": {
+      "description": "Auditable reviewer explanation.",
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "action_sha256",
+    "expected_revision",
+    "decision",
+    "reason"
+  ],
+  "title": "ReviewCommand",
+  "type": "object"
+}
