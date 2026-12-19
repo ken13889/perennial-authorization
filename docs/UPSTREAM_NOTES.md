@@ -18,6 +18,9 @@ its SHA-256:
 
 `8d44a5591b16321192e398606d50da6476636cf2d453244f00279a9f9c3fca58`
 
+The illustrative webhook signing secret in the `ConfigureWebhook` example is a
+non-secret placeholder; replace it before any real use.
+
 **Cancellation correction:** the official contract defines `DELETE /v1/requests/{id}`.
 Some planning prose says `POST /v1/requests/{id}/cancel`. The implementation follows
 the executable official OpenAPI and tests the method/path explicitly.

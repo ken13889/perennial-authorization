@@ -32,7 +32,8 @@
       "file": "aap-openapi.yaml",
       "url": "https://agentapprovalprotocol.io/openapi.yaml",
       "sha256": "8d44a5591b16321192e398606d50da6476636cf2d453244f00279a9f9c3fca58",
-      "status": "captured"
+      "status": "captured",
+      "note": "Illustrative webhook signing secret replaced with a non-secret placeholder"
     },
     {
       "file": "aap-requests.html",

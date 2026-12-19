@@ -26,8 +26,8 @@
       "sha256": "de830ea3a0eb179563f4e1b3c212f95c6c4294808083c88e64aebcc43c7714db"
     },
     "THIRD_PARTY_NOTICES.md": {
-      "bytes": 1344,
-      "sha256": "fa3435fd3bcfe202797c523744c56c995b4776aa8973ac60a53392e4a09a95e6"
+      "bytes": 1481,
+      "sha256": "2234cc64838876fc8d25a21490c64feaefb54a84674bec2ff4227a652ee97723"
     },
     "compose.test.yaml": {
       "bytes": 566,
@@ -54,12 +54,12 @@
       "sha256": "7d309d82021d1388eb386cfd629fe9f1bd58fd4bf700f53896baf9004c16b010"
     },
     "docs/UPSTREAM_NOTES.md": {
-      "bytes": 2917,
-      "sha256": "59e1d7eb657ed54fa52615b1b15fbb802ea668971724786446bf0ddbae1514ff"
+      "bytes": 3053,
+      "sha256": "b65f01057c442de16b2bbc709a7b8b89a8435b2f150ef240ed785c025af903b5"
     },
     "docs/aap.md": {
       "bytes": 13999,
-      "sha256": "e2c1eec35db70dc4e53f18742e617d92d1940e1036fe87a715bc58af8680af20"
+      "sha256": "6c7002ebd5db2550bf7be2a1a180a37ddab9c6c2e6b771e7c2eb421a338b1a6d"
     },
     "docs/architecture.md": {
       "bytes": 6918,
@@ -82,8 +82,8 @@
       "sha256": "0c138519e0b691a3eae1df0a792e19115e6aa3dd91bc13c418357a37220d2f3e"
     },
     "docs/reference-provenance.json": {
-      "bytes": 6453,
-      "sha256": "6e3b9f50a661feacad59a0e9bc3abddc1014705051426028ba689360e061a4e3"
+      "bytes": 6546,
+      "sha256": "3d6446abdbc4d879c762318033ae13625d13340b9ce267b371431a69197b0898"
     },
     "docs/specification/01-policy-and-contracts.md": {
       "bytes": 6275,
@@ -467,7 +467,7 @@
     },
     "src/perennial_authorization/providers/models.py": {
       "bytes": 7047,
-      "sha256": "814a40f3d8bdb8fe29784b5134c3ce04fa3cf440c56cf6ec6a37b9afaccae47d"
+      "sha256": "27c8c0e7ef774d812dfdcb983ce50fe03d4310aeb8fafa64e8b0271fb1a1a851"
     },
     "src/perennial_authorization/providers/registry.py": {
       "bytes": 26302,

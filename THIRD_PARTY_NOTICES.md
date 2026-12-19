@@ -6,6 +6,8 @@ The pinned `src/perennial_authorization/providers/aap_openapi.yaml` is the offic
 Agent Approval Protocol 1.0.0 contract snapshot supplied with the implementation
 handoff. Its SHA-256 is
 `8d44a5591b16321192e398606d50da6476636cf2d453244f00279a9f9c3fca58`.
+The illustrative webhook signing secret in the `ConfigureWebhook` example was
+replaced with a non-secret placeholder before publication.
 The associated Apache License 2.0 is included as
 `src/perennial_authorization/providers/AAP-LICENSE.txt`. This contract retains its
 upstream license; the project's MIT license does not replace it.
