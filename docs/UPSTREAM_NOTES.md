@@ -6,7 +6,7 @@ server models use a package-relative import instead of a flat `interop_v1` impor
 their field shapes and canonical wire semantics are unchanged. The separate contracts
 distribution is the authoritative client dependency.
 
-The supplied Continuum SDK is version `0.1.0`, with reference commit
+The supplied Perennial SDK is version `0.1.0`, with reference commit
 `f680da40857fb7a95deaed5aeab01a1d10a1f5dd`. Integration uses its public ToolHooks,
 ToolDecision, ToolSpec, scopes, resolution, run inspection/events, pending completion
 and scheduler APIs. The adapter tests and examples run against that exact supplied

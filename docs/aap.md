@@ -18,8 +18,8 @@ exact official OpenAPI snapshot supplied with the handoff:
 
 - Upstream source: <https://agentapprovalprotocol.io/openapi.yaml>.
 - Snapshot SHA-256: `8d44a5591b16321192e398606d50da6476636cf2d453244f00279a9f9c3fca58`.
-- Included source: `src/continuum_authorization/providers/aap_openapi.yaml`.
-- Included upstream license: `src/continuum_authorization/providers/AAP-LICENSE.txt`.
+- Included source: `src/perennial_authorization/providers/aap_openapi.yaml`.
+- Included upstream license: `src/perennial_authorization/providers/AAP-LICENSE.txt`.
 - Transport: locked `httpx`; no third-party AAP SDK is required.
 
 A contract correction is necessary: the numbered handoff prose mentions
@@ -88,7 +88,7 @@ Example runtime construction for an already registered instance:
 
 ```python
 from uuid import UUID
-from continuum_authorization.providers import (
+from perennial_authorization.providers import (
     AAPBinding, AAPClient, AAPProvider, ProviderJournal, ProviderRuntime,
 )
 

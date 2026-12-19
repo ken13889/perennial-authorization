@@ -22,7 +22,7 @@ from pathlib import Path
 
 import jsonschema
 import pytest
-from continuum_authorization_contracts import (
+from perennial_authorization_contracts import (
     ActionPage,
     DispatchStartReceipt,
     EffectExecutionProvider,
@@ -31,7 +31,7 @@ from continuum_authorization_contracts import (
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "packages/contracts"
-SOURCE = CONTRACTS / "src/continuum_authorization_contracts"
+SOURCE = CONTRACTS / "src/perennial_authorization_contracts"
 # Source artifacts are inspectable whenever the checkout is present …
 HAS_SOURCE = SOURCE.is_dir()
 
@@ -40,7 +40,7 @@ HAS_SOURCE = SOURCE.is_dir()
 def imported_from_source() -> bool:
     if not HAS_SOURCE:
         return False
-    import continuum_authorization_contracts as contracts
+    import perennial_authorization_contracts as contracts
 
     return Path(contracts.__file__).resolve().parent == SOURCE.resolve()
 
@@ -59,7 +59,7 @@ def test_source_layout_is_namespaced_without_importing_it():
 
 @pytest.mark.skipif(not IMPORTED_FROM_SOURCE, reason="only an editable install imports source")
 def test_editable_import_resolves_to_the_source_package():
-    import continuum_authorization_contracts as contracts
+    import perennial_authorization_contracts as contracts
 
     assert Path(contracts.__file__).resolve().parent == SOURCE.resolve()
 
@@ -85,7 +85,7 @@ def test_corrected_contracts_version_is_pinned():
     package = tomllib.loads((CONTRACTS / "pyproject.toml").read_text())
     version = package["project"]["version"]
     assert version == "1.2.0"
-    assert f"continuum-authorization-contracts=={version}" in core["project"]["dependencies"]
+    assert f"perennial-authorization-contracts=={version}" in core["project"]["dependencies"]
 
 
 def _resource(*parts: str) -> Path:
@@ -96,7 +96,7 @@ def _resource(*parts: str) -> Path:
     force-included at build time), so the checkout layout is the second source.
     Wheel *inclusion* is enforced separately by ``scripts/verify_release.py``.
     """
-    import continuum_authorization_contracts as contracts
+    import perennial_authorization_contracts as contracts
 
     package = Path(contracts.__file__).resolve().parent
     candidates = [package.joinpath(*parts)]
@@ -114,10 +114,10 @@ def _schema(name: str) -> dict:
 
 def test_imported_package_exposes_only_namespaced_resources():
     """Always true for source and wheel installs: the active import is authoritative."""
-    import continuum_authorization_contracts as contracts
+    import perennial_authorization_contracts as contracts
 
     package = Path(contracts.__file__).resolve().parent
-    assert package.name == "continuum_authorization_contracts"
+    assert package.name == "perennial_authorization_contracts"
     for module in ("interop_v1.py", "authorization_api_v1.py"):
         assert (package / module).is_file(), module
     # No competing top-level modules may be importable beside the namespace.
@@ -130,7 +130,7 @@ def test_imported_package_exposes_only_namespaced_resources():
 @pytest.mark.skipif(IMPORTED_FROM_SOURCE, reason="wheel self-containedness check")
 def test_installed_wheel_carries_its_own_schemas_and_fixtures():
     """A wheel must not depend on the checkout for contract resources."""
-    import continuum_authorization_contracts as contracts
+    import perennial_authorization_contracts as contracts
 
     package = Path(contracts.__file__).resolve().parent
     for relative in (

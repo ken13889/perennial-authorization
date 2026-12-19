@@ -2,7 +2,7 @@ import httpx
 import pytest
 from typer.testing import CliRunner
 
-from continuum_authorization.cli import main
+from perennial_authorization.cli import main
 
 
 @pytest.mark.parametrize(

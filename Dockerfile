@@ -21,5 +21,5 @@ COPY --from=build /opt/authorization /opt/authorization
 USER 10001:10001
 WORKDIR /opt/authorization
 EXPOSE 8080
-ENTRYPOINT ["continuum-auth"]
+ENTRYPOINT ["perennial-auth"]
 CMD ["serve", "--host", "0.0.0.0", "--port", "8080"]

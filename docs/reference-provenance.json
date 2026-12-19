@@ -1,7 +1,7 @@
 {
   "captured_at": "2026-11-15T15:05:16.022358+00:00",
-  "continuum_commit": "f680da40857fb7a95deaed5aeab01a1d10a1f5dd",
-  "continuum_files": 182,
+  "perennial_commit": "f680da40857fb7a95deaed5aeab01a1d10a1f5dd",
+  "perennial_files": 182,
   "harness_is_plan_only": true,
   "external_sources": [
     {

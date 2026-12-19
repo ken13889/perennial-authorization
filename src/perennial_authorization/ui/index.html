@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perennial · Authorization review</title><link rel="stylesheet" href="/review/style.css">
+  <script src="/review/app.js" defer></script>
+</head>
+<body>
+  <header><div class="brand">C<span>Perennial</span></div><span class="badge">AUTHORIZATION</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">REVIEW CONSOLE</p><h1>Every decision.<br>Bound to the exact action.</h1>
+      <p>Inspect the destination, arguments and retained evidence before deciding. Reviews without a deadline remain pending until a decision is made.</p></section>
+    <section class="access" aria-labelledby="access-title"><h2 id="access-title">Reviewer access</h2>
+      <form id="connect"><label for="token">Reviewer bearer credential</label><div class="row"><input id="token" type="password" autocomplete="off" required placeholder="Your configured reviewer credential"><button>Connect</button><button type="button" id="disconnect" class="secondary">Disconnect</button></div></form>
+      <p class="muted">Your credential stays in this page's memory and is cleared when you disconnect or reload.</p>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="workspace">
+      <section class="queue" aria-labelledby="queue-title"><div class="section-head"><h2 id="queue-title">Pending reviews</h2><div class="row"><button id="refresh" class="secondary">Refresh</button><button id="more" class="secondary" hidden>Load more</button></div></div><ul id="pending"><li class="empty">Connect to load your review queue.</li></ul><p id="queue-note" class="muted" hidden></p></section>
+      <section class="detail" aria-labelledby="detail-title"><div class="section-head"><h2 id="detail-title">Action details</h2><span id="action-state" class="badge">SELECT AN ACTION</span></div>
+        <div id="review-content" hidden>
+          <dl id="summary"></dl><h3>Exact action</h3><p class="muted">This view is derived from the retained canonical action. Artifact IDs and digests identify the exact required evidence; inspect those bytes through your configured authorized evidence host.</p><pre id="action-json"></pre>
+          <h3>Evidence retention</h3><pre id="evidence-json"></pre>
+          <h3>Inspect exact evidence</h3><div id="evidence-items" class="row"></div><pre id="evidence-content" hidden></pre>
+          <form id="decision"><label for="reason">Decision reason</label><textarea id="reason" minlength="1" maxlength="4000" rows="3" required placeholder="Explain your review of this exact action and its evidence"></textarea>
+            <label class="confirmation"><input type="checkbox" id="reviewed" required>I have inspected the exact action and its authorized evidence.</label>
+            <div class="row"><button name="choice" value="approved">Approve exact action</button><button name="choice" value="denied" class="danger">Deny action</button></div>
+          </form>
+        </div><p id="selection-hint" class="empty">Select a request to inspect its immutable binding.</p>
+      </section>
+    </div>
+  </main>
+  <footer>Approval, current permission and execution claims are checked independently.</footer>
+</body>
+</html>

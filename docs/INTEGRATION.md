@@ -1,7 +1,7 @@
 # Frozen cross-project integration baseline, version 1.0
 
 This document and `contracts/interop_v1.py` are identical in both handoffs. The authorization
-implementer owns the public wire package, proposed name `continuum-authorization-contracts`.
+implementer owns the public wire package, proposed name `perennial-authorization-contracts`.
 The observer consumes that lightweight package or its JSON Schema over HTTP; it does not
 import the authorization server. Neither project requires the other to start. A local fake
 approval provider is acceptable only in explicitly selected test mode, never as an outage fallback.
@@ -10,7 +10,7 @@ approval provider is acceptable only in explicitly selected test mode, never as 
 
 | Concern | Authority |
 |---|---|
-| SDK transcript, execution key, pending tool/approval state | Continuum SDK database |
+| SDK transcript, execution key, pending tool/approval state | Perennial SDK database |
 | Experiment, candidate, trial, snapshot associations, scores | Observer database |
 | Actual environment bytes and lifecycle | Registered host providers / Harness |
 | Approval action bytes, reviewer decisions, effect claims | Authorization database |
@@ -18,7 +18,7 @@ approval provider is acceptable only in explicitly selected test mode, never as 
 | Inference and audit export | SDK + explicitly authorized host capture |
 
 No project writes another project's private tables. All have independent ordered migrations.
-Continuum starts at the copied head revision 22, with supported migrations from 19; never
+Perennial starts at the copied head revision 22, with supported migrations from 19; never
 drop/recreate a durable SDK database. Provider-managed restored databases may run explicitly
 declared/tested migrations only on disposable copies. Reject unknown/incomplete schemas before mutation.
 
@@ -99,7 +99,7 @@ OpenAPI are acceptance deliverables; the contract starter intentionally does not
    schedules a host promotion operation. Observer itself has no blanket production credentials.
 5. Executor rechecks current policy, revocations, destination, evidence, target CAS and candidate
    digest; claims the action, obtains the typed dispatch-start receipt, and hands that fence to the
-   actual host operation boundary. Exactly one trusted host adapter (the SDK `ContinuumBridge`
+   actual host operation boundary. Exactly one trusted host adapter (the SDK `PerennialBridge`
    in-process or `OperationGuard` plus a remote client out-of-process) owns `/dispatch`; a review
    client never dispatches for the requester.
 6. Host executes with the supplied fence and its own idempotency controls, records receipt, reports
@@ -132,7 +132,7 @@ accepting the request ID explicitly, as `adapters.remote.RemoteAuthorizationClie
 constructor takes separate requester, executor and recovery HTTP transports. Canonical golden bytes
 and frozen JSON schemas remain authoritative.
 
-## Continuum deferred tool sequence (implement in authorization adapter)
+## Perennial deferred tool sequence (implement in authorization adapter)
 
 Use copied `hooks.py`, `control.py`, `sdk.py`, `scopes.py`, `lifecycle.py` as current truth.
 `ToolHooks.before_tool(ToolRequest) -> ToolDecision` is bounded (default 5 seconds). It may make

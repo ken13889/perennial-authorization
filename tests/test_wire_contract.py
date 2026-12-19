@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from continuum_authorization_contracts import (
+from perennial_authorization_contracts import (
     ActionEnvelope,
     ApprovalDecision,
     canonical_bytes,

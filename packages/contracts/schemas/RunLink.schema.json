@@ -30,7 +30,7 @@
         }
       ],
       "default": null,
-      "description": "Continuum conversation ID.",
+      "description": "Perennial conversation ID.",
       "title": "Conversation Id"
     },
     "environment_id": {
@@ -100,7 +100,7 @@
         }
       ],
       "default": null,
-      "description": "Continuum run ID.",
+      "description": "Perennial run ID.",
       "title": "Run Id"
     },
     "sdk_authorization_request_id": {

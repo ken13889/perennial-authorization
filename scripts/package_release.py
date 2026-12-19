@@ -19,6 +19,7 @@ EXCLUDED = {
     "__pycache__",
     ".pytest_cache",
     ".ruff_cache",
+    "audit",
     "build",
     ".coverage",
     "install-check-env",
@@ -32,7 +33,7 @@ def release_files() -> list[Path]:
     selected = []
     contracts_version = tomllib.loads((ROOT / "packages/contracts/pyproject.toml").read_text())["project"]["version"]
     artifacts = {f"{name}-{version}{suffix}" for name, version in (
-        ("continuum_authorization", VERSION), ("continuum_authorization_contracts", contracts_version)
+        ("perennial_authorization", VERSION), ("perennial_authorization_contracts", contracts_version)
     ) for suffix in ("-py3-none-any.whl", ".tar.gz")}
     for directory, subdirs, filenames in os.walk(ROOT):
         base = Path(directory)
@@ -61,7 +62,7 @@ def main() -> None:
             shutil.copy2(artifact, ROOT / "dist" / artifact.name)
     files = [path for path in release_files() if path.name != "RELEASE_MANIFEST.json"]
     manifest = {
-        "project": "continuum-authorization",
+        "project": "perennial-authorization",
         "version": VERSION,
         "contract_version": "1.0",
         "files": {
@@ -73,11 +74,11 @@ def main() -> None:
         },
     }
     (ROOT / "RELEASE_MANIFEST.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
-    output = ROOT.parent / f"continuum-authorization-{VERSION}.zip"
+    output = ROOT.parent / f"perennial-authorization-{VERSION}.zip"
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path in release_files():
             info = zipfile.ZipInfo(
-                f"continuum-authorization/{path.relative_to(ROOT).as_posix()}", date_time=(2026, 11, 15, 0, 0, 0)
+                f"perennial-authorization/{path.relative_to(ROOT).as_posix()}", date_time=(2026, 11, 15, 0, 0, 0)
             )
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16

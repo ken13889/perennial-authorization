@@ -1,6 +1,6 @@
 """Opt-in joint profile: the real observer client against the real authorization app.
 
-This runs only when the installed ``continuum_observer`` package is importable. It
+This runs only when the installed ``perennial_observer`` package is importable. It
 uses the published contracts and authenticated ASGI transport; no sibling source
 path, socket, production credential or host effect is involved. The observer
 ``PromotionService`` orchestration is exercised in that project's own suite, which
@@ -13,13 +13,13 @@ from datetime import UTC, datetime
 
 import httpx
 import pytest
-from continuum_authorization_contracts import ActionEnvelope, ExecutionReceipt, RunLink
+from perennial_authorization_contracts import ActionEnvelope, ExecutionReceipt, RunLink
 
-pytest.importorskip("continuum_observer", reason="Optional observer artifact is not installed.")
+pytest.importorskip("perennial_observer", reason="Optional observer artifact is not installed.")
 
-from continuum_observer.approvals import AuthorizationClient  # noqa: E402
-from continuum_observer.contracts import ClaimRequest, OperationContext  # noqa: E402
-from continuum_observer.errors import Conflict, Forbidden  # noqa: E402
+from perennial_observer.approvals import AuthorizationClient  # noqa: E402
+from perennial_observer.contracts import ClaimRequest, OperationContext  # noqa: E402
+from perennial_observer.errors import Conflict, Forbidden  # noqa: E402
 
 pytestmark = pytest.mark.joint
 

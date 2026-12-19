@@ -12,7 +12,7 @@ from uuid import uuid4
 
 import pytest
 import pytest_asyncio
-from continuum_authorization_contracts import (
+from perennial_authorization_contracts import (
     ActionEnvelope,
     ClaimRequest,
     ReviewCommand,
@@ -23,13 +23,13 @@ from sqlalchemy import select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from continuum_authorization.claims import MemoryHost
-from continuum_authorization.errors import AuthorizationError
-from continuum_authorization.identity import Principal, ResourceGrant
-from continuum_authorization.persistence import Database
-from continuum_authorization.persistence.models import FeedEntry, OwnerState
-from continuum_authorization.policies import PolicyDefinition, PolicyRule, SchemaRegistration
-from continuum_authorization.service import AuthorizationService
+from perennial_authorization.claims import MemoryHost
+from perennial_authorization.errors import AuthorizationError
+from perennial_authorization.identity import Principal, ResourceGrant
+from perennial_authorization.persistence import Database
+from perennial_authorization.persistence.models import FeedEntry, OwnerState
+from perennial_authorization.policies import PolicyDefinition, PolicyRule, SchemaRegistration
+from perennial_authorization.service import AuthorizationService
 
 pytestmark = pytest.mark.postgres
 

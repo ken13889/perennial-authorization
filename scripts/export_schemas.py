@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import continuum_authorization_contracts as contracts
+import perennial_authorization_contracts as contracts
 
 SCHEMAS = Path(__file__).resolve().parents[1] / "packages/contracts/schemas"
 

@@ -18,9 +18,9 @@ also includes test/build tools so the supplied validation commands are reproduci
 ## Create a disposable local review setup
 
 ```bash
-continuum-auth init-dev --directory .demo
+perennial-auth init-dev --directory .demo
 source .demo/environment.sh
-continuum-auth serve
+perennial-auth serve
 ```
 
 `init-dev` requires an empty directory. It creates an independently migrated SQLite
@@ -38,7 +38,7 @@ requester credential locally:
 source .venv/bin/activate
 source .demo/environment.sh
 export AUTH_TOKEN="$(python -c 'import json; print(json.load(open(".demo/credentials.json"))["requester"])')"
-continuum-auth submit .demo/action.json --idempotency-key observer:proposal:demo
+perennial-auth submit .demo/action.json --idempotency-key observer:proposal:demo
 ```
 
 Select the **reviewer** credential from the same private file when connecting the
@@ -57,10 +57,10 @@ For the CLI review path:
 
 ```bash
 export AUTH_TOKEN="$(python -c 'import json; print(json.load(open(".demo/credentials.json"))["reviewer"])')"
-continuum-auth pending
-continuum-auth detail approval_demo
-continuum-auth evidence approval_demo artifact_demo
-continuum-auth approve approval_demo --digest <displayed-action-sha256> --revision 1 \
+perennial-auth pending
+perennial-auth detail approval_demo
+perennial-auth evidence approval_demo artifact_demo
+perennial-auth approve approval_demo --digest <displayed-action-sha256> --revision 1 \
   --reason 'Reviewed the exact candidate, evidence and destination.'
 ```
 
@@ -72,15 +72,15 @@ revision silently while approving. A conflict requires inspecting the current st
 
 ```bash
 source .demo/environment.sh
-continuum-auth worker --once
-continuum-auth worker
+perennial-auth worker --once
+perennial-auth worker
 ```
 
 The worker handles retention pins, finite local expirations, configured provider
 deliveries, authenticated notification pointers, provider polling and outcomes.
 Local indefinite reviews have no expiration task. It has no notification recipients
 until a host explicitly registers an approved route. SDK resolution is a separate
-trusted integration worker described in `continuum.md`; it needs the host's exact
+trusted integration worker described in `perennial.md`; it needs the host's exact
 owner scopes, partition registry and scheduler.
 
 ## Execute the complete offline examples
@@ -97,8 +97,8 @@ HTTP contract, approves it through the authenticated review endpoint, consumes t
 durable decision feed, and invokes the shared `OperationGuard`. Its host effect
 counter must be exactly one. A passed evaluation does not automatically promote.
 
-For the Continuum examples, install the exact trusted SDK distribution first. See
-`continuum.md` for restart, revocation and pending-completion demos. These use public
+For the Perennial examples, install the exact trusted SDK distribution first. See
+`perennial.md` for restart, revocation and pending-completion demos. These use public
 SDK APIs and do not replace or patch the SDK dispatcher.
 
 ## PostgreSQL local profile

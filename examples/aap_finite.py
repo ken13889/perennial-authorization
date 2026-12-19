@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from uuid import UUID
 
 import httpx
-from continuum_authorization_contracts import (
+from perennial_authorization_contracts import (
     ActionEnvelope,
     Actor,
     ClaimRequest,
@@ -23,8 +23,8 @@ from continuum_authorization_contracts import (
     content_digest,
 )
 
-from continuum_authorization.persistence.database import Database
-from continuum_authorization.providers import AAPBinding, AAPClient, AAPProvider, ProviderJournal
+from perennial_authorization.persistence.database import Database
+from perennial_authorization.providers import AAPBinding, AAPClient, AAPProvider, ProviderJournal
 
 
 async def main() -> None:
@@ -67,7 +67,7 @@ async def main() -> None:
     context = OperationContext(
         operation_id=action.request_id, idempotency_key="demo:submit", actor=action.actor, run=action.run
     )
-    with TemporaryDirectory(prefix="continuum-aap-example-") as directory:
+    with TemporaryDirectory(prefix="perennial-aap-example-") as directory:
         database = Database(f"sqlite+aiosqlite:///{Path(directory) / 'authorization.db'}", allow_sqlite=True)
         await database.migrate()
         async with httpx.AsyncClient(transport=httpx.MockTransport(fixture)) as transport:

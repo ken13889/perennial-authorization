@@ -14,11 +14,11 @@ import pytest
 from pydantic import SecretStr
 from sqlalchemy import select
 
-from continuum_authorization.persistence.database import Database
-from continuum_authorization.persistence.models import DeliveryOutbox, NotificationInbox
-from continuum_authorization.providers import ProviderError, ProviderJournal
-from continuum_authorization.providers.registry import CallbackRegistration, ProviderRuntime
-from continuum_authorization.providers.webhooks import decode_signing_secret, verify_webhook
+from perennial_authorization.persistence.database import Database
+from perennial_authorization.persistence.models import DeliveryOutbox, NotificationInbox
+from perennial_authorization.providers import ProviderError, ProviderJournal
+from perennial_authorization.providers.registry import CallbackRegistration, ProviderRuntime
+from perennial_authorization.providers.webhooks import decode_signing_secret, verify_webhook
 
 INSTANCE = UUID("b29a43a7-1949-4b9f-9d61-b7ae66f85d31")
 REQUEST = UUID("7ab8c8ec-7b2d-4fd6-9b52-752f9515eb71")

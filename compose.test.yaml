@@ -1,4 +1,4 @@
-name: continuum-authorization-test
+name: perennial-authorization-test
 services:
   postgres-test:
     image: ${POSTGRES_IMAGE:?Set a verified PostgreSQL image digest for the disposable test service}

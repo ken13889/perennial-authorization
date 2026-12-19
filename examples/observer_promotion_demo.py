@@ -12,17 +12,17 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import httpx
-from continuum_authorization_contracts import ActionEnvelope, ClaimRequest
 from observer_client import ObserverClient
+from perennial_authorization_contracts import ActionEnvelope, ClaimRequest
 
-from continuum_authorization.adapters.harness import FakeHarnessExecutor, OperationGuard
-from continuum_authorization.api.app import create_app
-from continuum_authorization.api.auth import DatabaseTokenBackend
-from continuum_authorization.claims.host import MemoryHost
-from continuum_authorization.config import Settings
-from continuum_authorization.development import initialize_demo
-from continuum_authorization.persistence.database import Database
-from continuum_authorization.service import AuthorizationService
+from perennial_authorization.adapters.harness import FakeHarnessExecutor, OperationGuard
+from perennial_authorization.api.app import create_app
+from perennial_authorization.api.auth import DatabaseTokenBackend
+from perennial_authorization.claims.host import MemoryHost
+from perennial_authorization.config import Settings
+from perennial_authorization.development import initialize_demo
+from perennial_authorization.persistence.database import Database
+from perennial_authorization.service import AuthorizationService
 
 
 async def main():

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 import pytest_asyncio
-from continuum_authorization_contracts import ActionEnvelope, RunLink
 from host_fixtures import artifact, build_shared_lane
+from perennial_authorization_contracts import ActionEnvelope, RunLink
 from sqlalchemy import func, select
 
-from continuum_authorization.errors import AuthorizationError
-from continuum_authorization.persistence.models import Action
+from perennial_authorization.errors import AuthorizationError
+from perennial_authorization.persistence.models import Action
 
 
 @pytest_asyncio.fixture

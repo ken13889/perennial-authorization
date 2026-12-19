@@ -3,9 +3,9 @@ from datetime import UTC, datetime
 from sqlalchemy import select
 from test_api import submit
 
-from continuum_authorization.notifications.routes import enqueue_notification
-from continuum_authorization.persistence.models import DeliveryOutbox, EvidencePin
-from continuum_authorization.workers.runner import AuthorizationWorker
+from perennial_authorization.notifications.routes import enqueue_notification
+from perennial_authorization.persistence.models import DeliveryOutbox, EvidencePin
+from perennial_authorization.workers.runner import AuthorizationWorker
 
 
 async def test_worker_pins_evidence_without_expiring_review_or_sending_messages(api_stack):

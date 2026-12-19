@@ -3,13 +3,13 @@
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
-from continuum_authorization_contracts import ActionEnvelope, ReviewCommand, RunLink
+from perennial_authorization_contracts import ActionEnvelope, ReviewCommand, RunLink
 
-from continuum_authorization.claims.host import MemoryHost
-from continuum_authorization.identity import Principal, ResourceGrant
-from continuum_authorization.persistence.database import Database
-from continuum_authorization.policies.models import PolicyDefinition, PolicyRule, SchemaRegistration
-from continuum_authorization.service import AuthorizationService
+from perennial_authorization.claims.host import MemoryHost
+from perennial_authorization.identity import Principal, ResourceGrant
+from perennial_authorization.persistence.database import Database
+from perennial_authorization.policies.models import PolicyDefinition, PolicyRule, SchemaRegistration
+from perennial_authorization.service import AuthorizationService
 
 ARGUMENT_SCHEMA = {
     "type": "object",

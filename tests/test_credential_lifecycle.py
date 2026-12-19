@@ -6,13 +6,13 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 import pytest_asyncio
-from continuum_authorization_contracts import ClaimRequest, ReviewCommand, content_digest
 from host_fixtures import build_identity_lane
+from perennial_authorization_contracts import ClaimRequest, ReviewCommand, content_digest
 
-from continuum_authorization.api.auth import DevelopmentTokenBackend
-from continuum_authorization.errors import AuthorizationError
-from continuum_authorization.identity import Principal
-from continuum_authorization.persistence.models import ApiCredential
+from perennial_authorization.api.auth import DevelopmentTokenBackend
+from perennial_authorization.errors import AuthorizationError
+from perennial_authorization.identity import Principal
+from perennial_authorization.persistence.models import ApiCredential
 
 
 @pytest_asyncio.fixture

@@ -37,7 +37,7 @@ path to protected effect passes same operation guard.
 Exit: concurrent claim race produces at most one allowed attempt; changed digest/target or revoked
 grant blocks. Unknown result enters uncertain. No automatic rerun after lost acknowledgement.
 
-## Phase 3 — Continuum adapter
+## Phase 3 — Perennial adapter
 
 Implement nonblocking ToolHooks bridge, SDK links, outbox worker, early-decision reconciliation,
 public scope resolution and host wakeup. Integrate dispatch guard with real SDK tool executor,
@@ -102,7 +102,7 @@ promotion while observer capture/evaluation continue where policy permits.
 ## Required deliverables
 
 Source, versioned schemas/contracts, dependency lock, migrations, policy/reviewer/claim APIs,
-functional local review path, Continuum adapter and guarded executor example, AAP optional adapter,
+functional local review path, Perennial adapter and guarded executor example, AAP optional adapter,
 test fixtures and fake observer/Harness, contract and concurrency tests, OpenAPI, deployment profiles,
 credentials/rotation/recovery docs, requirement traceability and validation results. Distinguish
 implemented features, unsupported provider capabilities and tests not run due to environment.

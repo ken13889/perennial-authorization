@@ -7,14 +7,14 @@ from uuid import uuid4
 
 import httpx
 import pytest
-from continuum_authorization_contracts import ActionEnvelope, canonical_bytes, content_digest
+from perennial_authorization_contracts import ActionEnvelope, canonical_bytes, content_digest
 from sqlalchemy import select
 
-from continuum_authorization.api.app import create_app
-from continuum_authorization.api.auth import DevelopmentTokenBackend
-from continuum_authorization.development import DevelopmentHost
-from continuum_authorization.persistence.models import ApiCredential
-from continuum_authorization.service import AuthorizationService
+from perennial_authorization.api.app import create_app
+from perennial_authorization.api.auth import DevelopmentTokenBackend
+from perennial_authorization.development import DevelopmentHost
+from perennial_authorization.persistence.models import ApiCredential
+from perennial_authorization.service import AuthorizationService
 
 
 async def submit(stack, *, action=None, key="observer:proposal:1"):

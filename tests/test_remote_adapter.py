@@ -12,7 +12,7 @@ from datetime import UTC, datetime
 
 import httpx
 import pytest
-from continuum_authorization_contracts import (
+from perennial_authorization_contracts import (
     ActionEnvelope,
     ActionReceipt,
     ClaimRequest,
@@ -20,15 +20,15 @@ from continuum_authorization_contracts import (
     content_digest,
 )
 
-from continuum_authorization.adapters.harness import (
+from perennial_authorization.adapters.harness import (
     EffectUncertain,
     HostEffectResult,
     HostObservation,
     OperationGuard,
 )
-from continuum_authorization.adapters.remote import RemoteAuthorizationClient
-from continuum_authorization.errors import AuthorizationError
-from continuum_authorization.identity import Principal, ResourceGrant
+from perennial_authorization.adapters.remote import RemoteAuthorizationClient
+from perennial_authorization.errors import AuthorizationError
+from perennial_authorization.identity import Principal, ResourceGrant
 
 
 class Host:
@@ -410,7 +410,7 @@ class ForgedStart:
         return getattr(self.real, name)
 
     async def mark_dispatch_started(self, principal, request_id, request):
-        from continuum_authorization_contracts import DispatchStartReceipt
+        from perennial_authorization_contracts import DispatchStartReceipt
 
         return DispatchStartReceipt(
             request_id="other",

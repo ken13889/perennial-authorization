@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "continuum-authorization-contracts"
+name = "perennial-authorization-contracts"
 version = "1.2.0"
 description = "Frozen authorization and observer interoperability contracts, version 1"
 readme = "README.md"
@@ -12,10 +12,10 @@ license = "MIT"
 dependencies = ["pydantic>=2.11,<3"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/continuum_authorization_contracts"]
+packages = ["src/perennial_authorization_contracts"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"schemas" = "continuum_authorization_contracts/schemas"
-"examples" = "continuum_authorization_contracts/examples"
-"INTEROP_BASELINE.json" = "continuum_authorization_contracts/INTEROP_BASELINE.json"
-"BASELINE_AMENDMENTS.md" = "continuum_authorization_contracts/BASELINE_AMENDMENTS.md"
+"schemas" = "perennial_authorization_contracts/schemas"
+"examples" = "perennial_authorization_contracts/examples"
+"INTEROP_BASELINE.json" = "perennial_authorization_contracts/INTEROP_BASELINE.json"
+"BASELINE_AMENDMENTS.md" = "perennial_authorization_contracts/BASELINE_AMENDMENTS.md"

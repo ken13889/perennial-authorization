@@ -47,8 +47,8 @@ core. Do not expose a direct deployment or shell path with broader credentials.
 Back up durable data and quiesce effect starts before upgrading. Run:
 
 ```bash
-continuum-auth migrate
-continuum-auth init-admin --owner <owner-id> --principal <initial-admin-id>
+perennial-auth migrate
+perennial-auth init-admin --owner <owner-id> --principal <initial-admin-id>
 ```
 
 The migration command recognizes only the supported ordered history. It rejects unknown
@@ -102,7 +102,7 @@ They must not invent a new sequence position or infer unavailable history.
 
 ## Technical workers
 
-`continuum-auth worker` runs a bounded cycle every two seconds. Outbox work is leased one
+`perennial-auth worker` runs a bounded cycle every two seconds. Outbox work is leased one
 item at a time; each completion checks the lease fence. Provider network work does not
 hold SQL locks. Crashed workers leave retryable durable intents. Same-operation keys
 survive retries and process restarts. Provider polling also stores its attempt count,
@@ -113,7 +113,7 @@ The generic worker handles evidence acquisition/release, selected provider submi
 cancellation/outcome, authenticated notification pointers and explicitly configured
 notification routes. The optional SDK resolution worker uses its own leased intents
 and immutable router. Embed it through `AuthorizationWorker(resolution_worker=...)`
-or run it in a host process using `docs/continuum.md`. The host scheduler performs the
+or run it in a host process using `docs/perennial.md`. The host scheduler performs the
 actual public SDK runnable lookup/resume; resolving approval alone does not execute it.
 
 For blocked technical deliveries, inspect `GET /v1/admin/deliveries/blocked`, restore

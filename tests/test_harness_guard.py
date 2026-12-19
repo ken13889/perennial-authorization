@@ -5,15 +5,15 @@ from datetime import UTC, datetime
 
 import pytest
 from adapter_fixtures import adapter_fixture
-from continuum_authorization_contracts import ClaimRequest, ExecutionReceipt, content_digest
+from perennial_authorization_contracts import ClaimRequest, ExecutionReceipt, content_digest
 
-from continuum_authorization.adapters.harness import (
+from perennial_authorization.adapters.harness import (
     EffectUncertain,
     FakeHarnessExecutor,
     OperationGuard,
     PreEffectRejected,
 )
-from continuum_authorization.errors import AuthorizationError
+from perennial_authorization.errors import AuthorizationError
 
 
 @pytest.fixture

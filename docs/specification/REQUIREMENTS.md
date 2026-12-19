@@ -9,13 +9,13 @@ Automatic experimentation may proceed under configured test policy, but producti
 requires explicit approval of the exact candidate/evidence/destination.
 
 The authorization stack has no dependency on observer internals. It accepts generic registered
-action contracts; observer is one client. Continuum adapter is optional. Core runs without model
+action contracts; observer is one client. Perennial adapter is optional. Core runs without model
 inference or GEPA, and should remain deterministic. Do not use a model to authenticate reviewers
 or grant access. Optional advisory risk explanations must not become authoritative policy.
 
 ## Existing facilities to reuse
 
-Continuum supplies ToolHooks, ToolDecision allow/deny/defer, stable execution keys and deterministic
+Perennial supplies ToolHooks, ToolDecision allow/deny/defer, stable execution keys and deterministic
 authorization request IDs, durable pending authorization, resolution receipts, owner/System scopes,
 run transitions, cancellation and audit events. Harness plan supplies authenticated actors, tool
 grants, execution gateway, operation effect fencing, review/promotion gates and immutable bindings.
@@ -58,13 +58,13 @@ checks. No dependency on provider marketing claims of exactly-once; our effects 
 ## Production source layout
 
 ```
-src/continuum_authorization/
+src/perennial_authorization/
   contracts/       # action, policy, review, decision, claim, provider schemas
   policies/        # deterministic rules + trusted permission integration
   reviews/         # local nonexpiring queue + review service
   providers/       # selected local/AAP adapters, capability checks
   claims/          # effect intents, consume/reconciliation, execution reports
-  adapters/        # Continuum hook + dispatch guard; Harness effect adapter
+  adapters/        # Perennial hook + dispatch guard; Harness effect adapter
   persistence/    # SQLAlchemy repos and Alembic migrations
   notifications/  # optional delivery outbox, never authority
   api/ cli/ ui/   # authenticated thin facades
@@ -74,4 +74,4 @@ src/continuum_authorization/
 Python >=3.12, Pydantic v2, PostgreSQL/psycopg + SQLAlchemy async, Alembic, httpx.
 FastAPI/Typer for interfaces. Lock tested versions; pin optional AAP SDK if used, or implement
 HTTP directly from OpenAPI. HMAC verification follows the exact upstream version, not a guessed
-generic signing scheme. Continuum remains an optional adapter extra.
+generic signing scheme. Perennial remains an optional adapter extra.

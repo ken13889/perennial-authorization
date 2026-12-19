@@ -16,10 +16,10 @@ import pytest
 import pytest_asyncio
 from host_fixtures import artifact, build_evidence_lane
 
-from continuum_authorization.api.app import create_app
-from continuum_authorization.config import Settings
-from continuum_authorization.errors import AuthorizationError
-from continuum_authorization.identity import Principal
+from perennial_authorization.api.app import create_app
+from perennial_authorization.config import Settings
+from perennial_authorization.errors import AuthorizationError
+from perennial_authorization.identity import Principal
 
 
 @pytest_asyncio.fixture

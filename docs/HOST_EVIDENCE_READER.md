@@ -52,7 +52,7 @@ artifact store. Wiring only the HTTP proxy is not sufficient.
 ### Minimal implementation shape
 
 ```python
-from continuum_authorization.errors import AuthorizationError, forbidden
+from perennial_authorization.errors import AuthorizationError, forbidden
 
 class ArtifactStoreHost:
     async def read_evidence(self, principal, action, artifact, *, max_bytes):

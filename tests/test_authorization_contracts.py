@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from continuum_authorization_contracts import ActionEnvelope, ActionReceipt, ApprovalDecision, content_digest
+from perennial_authorization_contracts import ActionEnvelope, ActionReceipt, ApprovalDecision, content_digest
 from pydantic import ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +44,7 @@ def test_terminal_requires_matching_decision():
 
 
 def test_pinned_aap_requires_finite_review_and_consume():
-    text = (ROOT / "src/continuum_authorization/providers/aap_openapi.yaml").read_text()
+    text = (ROOT / "src/perennial_authorization/providers/aap_openapi.yaml").read_text()
     assert "required: [tool, arguments, timeout]" in text
     assert "/v1/requests/{id}/consume:" in text
     assert "expires_at" in text

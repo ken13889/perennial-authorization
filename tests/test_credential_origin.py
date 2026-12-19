@@ -13,18 +13,18 @@ from types import SimpleNamespace
 
 import pytest
 import pytest_asyncio
-from continuum_authorization_contracts import ActionEnvelope, RunLink
 from host_fixtures import EVIDENCE_SCHEMA
+from perennial_authorization_contracts import ActionEnvelope, RunLink
 from sqlalchemy import func, select
 
-from continuum_authorization.api.auth import DatabaseTokenBackend
-from continuum_authorization.claims.host import MemoryHost
-from continuum_authorization.errors import AuthorizationError
-from continuum_authorization.identity import Principal, ResourceGrant
-from continuum_authorization.persistence.database import Database
-from continuum_authorization.persistence.models import ApiCredential, AuditLog
-from continuum_authorization.policies.models import PolicyDefinition, PolicyRule, SchemaRegistration
-from continuum_authorization.service import AuthorizationService
+from perennial_authorization.api.auth import DatabaseTokenBackend
+from perennial_authorization.claims.host import MemoryHost
+from perennial_authorization.errors import AuthorizationError
+from perennial_authorization.identity import Principal, ResourceGrant
+from perennial_authorization.persistence.database import Database
+from perennial_authorization.persistence.models import ApiCredential, AuditLog
+from perennial_authorization.policies.models import PolicyDefinition, PolicyRule, SchemaRegistration
+from perennial_authorization.service import AuthorizationService
 
 OWNER = "owner:shared"
 

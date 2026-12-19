@@ -4,7 +4,7 @@
 
 The authorization database owns canonical action bytes, schema registrations,
 immutable policy revisions, reviewer decisions, integration intents, claims and audit
-records. It never writes Continuum or observer tables. Continuum owns its run/tool
+records. It never writes Perennial or observer tables. Perennial owns its run/tool
 lifecycle and transcript. The observer owns candidate generation and evaluation.
 The host owns resource permissions, credentials, evidence retention, target revisions
 and the actual fenced operation journal.

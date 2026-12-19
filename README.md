@@ -1,4 +1,4 @@
-# Continuum Authorization
+# Perennial Authorization
 
 A standalone Python authorization service implementing the supplied **Authorization
 stack** handoff. The default local review queue has no deadline. A review binds one
@@ -9,18 +9,17 @@ target revision, execution validity and the single attempt claim before an effec
 
 - [Quick start and authenticated review](docs/quickstart.md)
 - [Architecture and host boundaries](docs/architecture.md)
-- [Continuum integration](docs/continuum.md)
+- [Perennial integration](docs/perennial.md)
 - [Optional AAP integration](docs/aap.md)
 - [Deployment, credentials and recovery](docs/operations.md)
 - [Requirement traceability](docs/traceability.md)
 - [Validation results](docs/validation.md)
 - [Host evidence reader and review links](docs/HOST_EVIDENCE_READER.md)
-- [Authorization conformance report (2026-11-16)](docs/findings-2026-11-16/AUTHORIZATION_CONFORMANCE.md)
 - [Frozen integration contract](docs/INTEGRATION.md)
 
 Python **3.12+** is required. Production persistence is PostgreSQL with SQLAlchemy
 async and psycopg. SQLite is explicitly limited to local demonstrations and tests.
-The core needs neither model inference nor the Continuum SDK, observer, or withHuman.
+The core needs neither model inference nor the Perennial SDK, observer, or withHuman.
 
 ```bash
 python -m venv .venv
@@ -29,11 +28,11 @@ python -m venv .venv
 ```
 
 The dependency lock records the tested runtime and verification dependencies. Install
-the optional Continuum SDK separately from its trusted release; the supplied reference
+the optional Perennial SDK separately from its trusted release; the supplied reference
 at commit `f680da40857fb7a95deaed5aeab01a1d10a1f5dd` is the integration baseline.
 
 ```bash
-continuum-auth init-dev --directory .demo
+perennial-auth init-dev --directory .demo
 # Use the generated local configuration as described in docs/quickstart.md.
 ```
 
@@ -43,7 +42,7 @@ checks readiness. No durable database is dropped or recreated during an upgrade.
 
 ## Public interfaces
 
-`continuum-authorization-contracts` is independently installable and contains the
+`perennial-authorization-contracts` is independently installable and contains the
 unchanged `interop_v1.py`, published schemas and golden canonical fixtures.
 
 | Endpoint | Purpose |

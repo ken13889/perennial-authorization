@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 import pytest_asyncio
-from continuum_authorization_contracts import (
+from perennial_authorization_contracts import (
     ActionEnvelope,
     ArtifactRef,
     ClaimRequest,
@@ -21,13 +21,13 @@ from continuum_authorization_contracts import (
 )
 from sqlalchemy import event, select, text
 
-from continuum_authorization.claims import MemoryHost
-from continuum_authorization.errors import AuthorizationError
-from continuum_authorization.identity import Principal, ResourceGrant
-from continuum_authorization.persistence import Database
-from continuum_authorization.persistence.models import Action, AuditLog, OwnerState, ProviderInstance
-from continuum_authorization.policies import PolicyDefinition, PolicyRule, SchemaRegistration
-from continuum_authorization.service import AuthorizationService
+from perennial_authorization.claims import MemoryHost
+from perennial_authorization.errors import AuthorizationError
+from perennial_authorization.identity import Principal, ResourceGrant
+from perennial_authorization.persistence import Database
+from perennial_authorization.persistence.models import Action, AuditLog, OwnerState, ProviderInstance
+from perennial_authorization.policies import PolicyDefinition, PolicyRule, SchemaRegistration
+from perennial_authorization.service import AuthorizationService
 
 
 @pytest_asyncio.fixture
@@ -821,9 +821,9 @@ async def test_delivery_lease_fences_and_no_provider_fallback(core):
 
 @pytest.mark.asyncio
 async def test_external_consumption_expiry_and_disabled_provider(core):
-    from continuum_authorization_contracts import ApprovalDecision
+    from perennial_authorization_contracts import ApprovalDecision
 
-    from continuum_authorization.persistence.models import ProviderRequest
+    from perennial_authorization.persistence.models import ProviderRequest
 
     async with core.database.transaction(core.admin.owner_id) as session:
         session.add(
@@ -912,7 +912,7 @@ async def test_external_consumption_expiry_and_disabled_provider(core):
 
 @pytest.mark.asyncio
 async def test_project_grants_and_trusted_resource_binding_cannot_drift(core):
-    from continuum_authorization.identity import ResourceBinding
+    from perennial_authorization.identity import ResourceBinding
 
     binding = ResourceBinding(
         target_id="target:1",
@@ -1040,7 +1040,7 @@ async def test_policy_exception_fails_closed(core, monkeypatch):
     def broken(*args, **kwargs):
         raise RuntimeError("sensitive policy failure")
 
-    monkeypatch.setattr("continuum_authorization.service.evaluate", broken)
+    monkeypatch.setattr("perennial_authorization.service.evaluate", broken)
     with pytest.raises(AuthorizationError) as error:
         await core.service.submit(core.requester, core.action, "key:1")
     assert error.value.code == "policy_unavailable"
@@ -1054,7 +1054,7 @@ async def test_ordered_migration_preserves_revision1_records(tmp_path):
     from alembic import command
     from alembic.config import Config
 
-    from continuum_authorization.persistence import database as database_module
+    from perennial_authorization.persistence import database as database_module
 
     database = Database(f"sqlite+aiosqlite:///{tmp_path / 'upgrade.db'}", allow_sqlite=True)
     config = Config()
@@ -1091,7 +1091,7 @@ async def test_ordered_migration_preserves_revision1_records(tmp_path):
 
 
 def test_strict_schema_registration_rejects_remote_refs_and_undescribed_fields():
-    from continuum_authorization.policies.engine import validate_schema
+    from perennial_authorization.policies.engine import validate_schema
 
     for property_schema in (
         {"type": "string"},
@@ -1109,7 +1109,7 @@ def test_postgresql_ddl_compiles_for_all_owned_tables():
     from sqlalchemy.dialects.postgresql import dialect
     from sqlalchemy.schema import CreateIndex, CreateTable
 
-    from continuum_authorization.persistence.models import Base
+    from perennial_authorization.persistence.models import Base
 
     for table in Base.metadata.sorted_tables:
         sql = str(CreateTable(table).compile(dialect=dialect()))

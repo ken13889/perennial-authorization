@@ -5,7 +5,7 @@ from __future__ import annotations
 from urllib.parse import quote
 
 import httpx
-from continuum_authorization_contracts import (
+from perennial_authorization_contracts import (
     ActionEnvelope,
     ActionReceipt,
     ApprovalDecision,

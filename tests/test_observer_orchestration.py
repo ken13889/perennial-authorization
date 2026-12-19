@@ -13,27 +13,27 @@ from datetime import UTC, datetime
 
 import httpx
 import pytest
-from continuum_authorization_contracts import (
+from perennial_authorization_contracts import (
     ActionEnvelope,
     ExecutionReceipt,
     content_digest,
 )
 
-pytest.importorskip("continuum_observer", reason="Optional observer artifact is not installed.")
-pytest.importorskip("continuum_observer.persistence", reason="Observer persistence is unavailable.")
+pytest.importorskip("perennial_observer", reason="Optional observer artifact is not installed.")
+pytest.importorskip("perennial_observer.persistence", reason="Observer persistence is unavailable.")
 
-from continuum_observer.approvals import (  # noqa: E402  # noqa: E402
+from perennial_observer.approvals import (  # noqa: E402  # noqa: E402
     AuthorizationClient,
     AuthorizationUnavailable,
     PromotionService,
     ReviewPackage,
 )
-from continuum_observer.contracts import Actor, OperationContext, RunLink  # noqa: E402
-from continuum_observer.persistence import Database as ObserverDatabase  # noqa: E402
-from continuum_observer.snapshots.artifacts import ArtifactStore  # noqa: E402
+from perennial_observer.contracts import Actor, OperationContext, RunLink  # noqa: E402
+from perennial_observer.persistence import Database as ObserverDatabase  # noqa: E402
+from perennial_observer.snapshots.artifacts import ArtifactStore  # noqa: E402
 
-from continuum_authorization.claims.host import MemoryHost  # noqa: E402
-from continuum_authorization.policies.models import (  # noqa: E402
+from perennial_authorization.claims.host import MemoryHost  # noqa: E402
+from perennial_authorization.policies.models import (  # noqa: E402
     PolicyDefinition,
     PolicyRule,
     SchemaRegistration,
@@ -157,7 +157,7 @@ async def seed_review(store, artifacts):
         actor=requester,
         run=RunLink(environment_id="env_observer"),
     )
-    from continuum_observer.contracts import canonical_bytes
+    from perennial_observer.contracts import canonical_bytes
 
     manifest_ref = await artifacts.put(seed_context, canonical_bytes(manifest), "application/json")
     report_ref = await artifacts.put(seed_context, b'{"eligible":true}', "application/json")

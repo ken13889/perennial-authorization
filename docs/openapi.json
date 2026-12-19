@@ -1674,7 +1674,7 @@
                 "type": "null"
               }
             ],
-            "description": "Continuum conversation ID.",
+            "description": "Perennial conversation ID.",
             "title": "Conversation Id"
           },
           "environment_id": {
@@ -1740,7 +1740,7 @@
                 "type": "null"
               }
             ],
-            "description": "Continuum run ID.",
+            "description": "Perennial run ID.",
             "title": "Run Id"
           },
           "sdk_authorization_request_id": {
@@ -1849,7 +1849,7 @@
   },
   "info": {
     "description": "Durable nonexpiring reviews, exact action bindings and guarded effect claims.",
-    "title": "Continuum Authorization",
+    "title": "Perennial Authorization",
     "version": "1.2.2"
   },
   "openapi": "3.1.0",

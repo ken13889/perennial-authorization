@@ -99,7 +99,7 @@ function createHarness(appSource) {
 }
 
 async function duplicateContinuationScenario() {
-  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/continuum_authorization/ui/app.js"), "utf8"));
+  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/perennial_authorization/ui/app.js"), "utf8"));
   await h.connect();                                  // request 0: initial page (stale A)
   h.element("refresh").fire("click");                 // request 1: refresh (B)
   await h.flush();
@@ -135,7 +135,7 @@ async function duplicateContinuationScenario() {
 }
 
 async function staleSuccessCannotAppendScenario() {
-  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/continuum_authorization/ui/app.js"), "utf8"));
+  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/perennial_authorization/ui/app.js"), "utf8"));
   await h.connect();                                  // request 0 (A)
   h.element("refresh").fire("click");                 // request 1 (B)
   await h.flush();
@@ -155,7 +155,7 @@ async function staleSuccessCannotAppendScenario() {
 }
 
 async function disconnectResetScenario() {
-  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/continuum_authorization/ui/app.js"), "utf8"));
+  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/perennial_authorization/ui/app.js"), "utf8"));
   await h.connect();
   h.element("refresh").fire("click");
   await h.flush();
@@ -181,7 +181,7 @@ async function disconnectResetScenario() {
 }
 
 async function staleConnectFailureScenario() {
-  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/continuum_authorization/ui/app.js"), "utf8"));
+  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/perennial_authorization/ui/app.js"), "utf8"));
   await h.connect("token-A");                        // request 0: connect A (pending)
   await h.connect("token-B");                        // request 1: connect B
   await h.resolve(1, {
@@ -202,7 +202,7 @@ async function staleConnectFailureScenario() {
 }
 
 async function failureAfterReconnectScenario() {
-  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/continuum_authorization/ui/app.js"), "utf8"));
+  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/perennial_authorization/ui/app.js"), "utf8"));
   await h.connect("token-A");                        // request 0 (A), left pending
   h.element("disconnect").fire("click");
   await h.flush();
@@ -221,7 +221,7 @@ async function failureAfterReconnectScenario() {
 }
 
 async function staleContinuationFailureScenario() {
-  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/continuum_authorization/ui/app.js"), "utf8"));
+  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/perennial_authorization/ui/app.js"), "utf8"));
   await h.connect("token-A");
   h.element("refresh").fire("click");                // request 1 (B)
   await h.flush();
@@ -251,7 +251,7 @@ async function staleContinuationFailureScenario() {
 }
 
 async function currentFailureStaysVisibleScenario() {
-  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/continuum_authorization/ui/app.js"), "utf8"));
+  const h = createHarness(fs.readFileSync(path.join(__dirname, "../../src/perennial_authorization/ui/app.js"), "utf8"));
   await h.connect("token-A");
   await h.reject(0, "current refresh failed");
   return {

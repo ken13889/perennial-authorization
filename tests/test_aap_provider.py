@@ -13,25 +13,25 @@ import httpx
 import pytest
 import pytest_asyncio
 import yaml
-from continuum_authorization_contracts import (
+from jsonschema import Draft202012Validator
+from perennial_authorization_contracts import (
     ActionEnvelope,
     ClaimRequest,
     ExecutionReceipt,
     OperationContext,
     content_digest,
 )
-from jsonschema import Draft202012Validator
 from pydantic import ValidationError
 
-from continuum_authorization.persistence.database import Database
-from continuum_authorization.providers import (
+from perennial_authorization.persistence.database import Database
+from perennial_authorization.providers import (
     AAPBinding,
     AAPClient,
     AAPProvider,
     ProviderError,
     ProviderJournal,
 )
-from continuum_authorization.providers.models import (
+from perennial_authorization.providers.models import (
     AAP_OPENAPI_SHA256,
     ApprovalRequest,
     Decision,
@@ -180,7 +180,7 @@ def claim_for(action, execution_id="effect:one"):
 
 
 def test_pinned_openapi_integrity_and_models():
-    path = ROOT / "src/continuum_authorization/providers/aap_openapi.yaml"
+    path = ROOT / "src/perennial_authorization/providers/aap_openapi.yaml"
     data = path.read_bytes()
     assert hashlib.sha256(data).hexdigest() == AAP_OPENAPI_SHA256
     spec = yaml.safe_load(data)
@@ -415,12 +415,12 @@ async def test_oversized_provider_response_is_rejected():
 
 
 async def configure_core(setup_aap):
-    from continuum_authorization.claims.host import MemoryHost
-    from continuum_authorization.identity import Principal, ResourceGrant
-    from continuum_authorization.persistence.models import ProviderInstance
-    from continuum_authorization.policies.models import PolicyDefinition, PolicyRule, SchemaRegistration
-    from continuum_authorization.providers.registry import ProviderRuntime
-    from continuum_authorization.service import AuthorizationService
+    from perennial_authorization.claims.host import MemoryHost
+    from perennial_authorization.identity import Principal, ResourceGrant
+    from perennial_authorization.persistence.models import ProviderInstance
+    from perennial_authorization.policies.models import PolicyDefinition, PolicyRule, SchemaRegistration
+    from perennial_authorization.providers.registry import ProviderRuntime
+    from perennial_authorization.service import AuthorizationService
 
     database, clock, original, context, fixture, provider = setup_aap
     host = MemoryHost(
@@ -501,7 +501,7 @@ async def configure_core(setup_aap):
 
 
 async def test_runtime_polling_recovers_missed_notification_and_guards_external_claim(setup_aap):
-    from continuum_authorization.errors import AuthorizationError
+    from perennial_authorization.errors import AuthorizationError
 
     database, _, _, _, fixture, _ = setup_aap
     service, runtime, admin, requester, action = await configure_core(setup_aap)
@@ -521,7 +521,7 @@ async def test_runtime_polling_recovers_missed_notification_and_guards_external_
     reference = await runtime.prepare_for_guard(requester, detail, claim)
     assert reference.startswith("aap:")
     assert (await service.check_dispatch(requester, action.request_id, claim)).state == "claimed"
-    from continuum_authorization.persistence.models import ProviderInstance
+    from perennial_authorization.persistence.models import ProviderInstance
 
     async with database.transaction(action.actor.owner_id) as session:
         row = await session.get(ProviderInstance, (action.actor.owner_id, "withhuman"))
@@ -537,8 +537,8 @@ async def test_runtime_early_callback_is_retained_and_resolves_after_create_repl
 
     from pydantic import SecretStr
 
-    from continuum_authorization.persistence.models import NotificationInbox
-    from continuum_authorization.providers.registry import CallbackRegistration
+    from perennial_authorization.persistence.models import NotificationInbox
+    from perennial_authorization.providers.registry import CallbackRegistration
 
     database, _, _, _, fixture, _ = setup_aap
     service, runtime, _, requester, action = await configure_core(setup_aap)
@@ -591,7 +591,7 @@ async def test_runtime_early_callback_is_retained_and_resolves_after_create_repl
 
 
 async def guarded_fixture(setup_aap):
-    from continuum_authorization.adapters.harness import FakeHarnessExecutor, OperationGuard
+    from perennial_authorization.adapters.harness import FakeHarnessExecutor, OperationGuard
 
     service, runtime, _, requester, action = await configure_core(setup_aap)
     await runtime.submit_action(action.actor.owner_id, action.request_id, "withhuman")
@@ -606,7 +606,7 @@ async def guarded_fixture(setup_aap):
 
 
 async def test_guard_blocks_provider_outage_after_stored_consume_then_retries_same_attempt(setup_aap):
-    from continuum_authorization.adapters.harness import EffectUncertain
+    from perennial_authorization.adapters.harness import EffectUncertain
 
     service, runtime, requester, action, executor, guard = await guarded_fixture(setup_aap)
     claim = claim_for(action)
@@ -636,7 +636,7 @@ async def test_guard_consume_response_loss_never_starts_without_confirmed_same_k
 
 
 async def test_guard_never_starts_expired_already_consumed_approval(setup_aap):
-    from continuum_authorization.errors import AuthorizationError
+    from perennial_authorization.errors import AuthorizationError
 
     service, runtime, requester, action, executor, guard = await guarded_fixture(setup_aap)
     claim = claim_for(action)
@@ -652,7 +652,7 @@ async def test_guard_never_starts_expired_already_consumed_approval(setup_aap):
 async def test_instance_provision_and_update_keep_separate_credentials_and_exact_paths():
     from pydantic import SecretStr
 
-    from continuum_authorization.providers.models import ProvisionInstanceRequest, UpdateInstanceRequest
+    from perennial_authorization.providers.models import ProvisionInstanceRequest, UpdateInstanceRequest
 
     calls = []
 
@@ -698,7 +698,7 @@ async def test_instance_provision_and_update_keep_separate_credentials_and_exact
 
 
 async def test_poll_backoff_survives_runtime_restart_and_honors_retry_after(setup_aap):
-    from continuum_authorization.providers.registry import ProviderRuntime
+    from perennial_authorization.providers.registry import ProviderRuntime
 
     database, clock, _, _, fixture, provider = setup_aap
     service, runtime, _, _, action = await configure_core(setup_aap)
@@ -784,7 +784,7 @@ async def test_cancel_while_create_in_flight_is_reconciled_before_delivery_ack(s
 
 
 async def test_external_secret_load_failure_preserves_local_service_and_safe_health(setup_aap):
-    from continuum_authorization.providers.registry import ProviderRuntime
+    from perennial_authorization.providers.registry import ProviderRuntime
 
     database, _, _, _, fixture, _ = setup_aap
     service, _, _, requester, action = await configure_core(setup_aap)
@@ -810,8 +810,8 @@ async def test_external_secret_load_failure_preserves_local_service_and_safe_hea
 async def test_callback_config_and_unique_route_mismatch_is_visible_hold_before_secret_lookup(setup_aap):
     from uuid import uuid4
 
-    from continuum_authorization.persistence.models import ProviderInstance
-    from continuum_authorization.providers.registry import ProviderRuntime
+    from perennial_authorization.persistence.models import ProviderInstance
+    from perennial_authorization.providers.registry import ProviderRuntime
 
     database, _, _, _, fixture, _ = setup_aap
     service, _, _, _, action = await configure_core(setup_aap)

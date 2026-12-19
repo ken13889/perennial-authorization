@@ -8,7 +8,7 @@ semantics are unchanged.
 
 `contracts/authorization_api_v1.py` was changed only to import the sibling contract module with a
 relative import (`.interop_v1`) so the authoritative distribution exports the namespaced package
-`continuum_authorization_contracts`. No model, field, default or JSON shape changed.
+`perennial_authorization_contracts`. No model, field, default or JSON shape changed.
 
 | Entry | Frozen handoff | Authorization 1.0.0 | Reason |
 |---|---|---|---|
@@ -16,7 +16,7 @@ relative import (`.interop_v1`) so the authoritative distribution exports the na
 
 ## 1.1.0 dispatch phase and bounded review pages (audit AUTH-002/AUTH-004)
 
-The authoritative contracts artifact is now `continuum-authorization-contracts==1.1.0`.
+The authoritative contracts artifact is now `perennial-authorization-contracts==1.1.0`.
 `authorization_api_v1.py` adds two models without altering existing wire models:
 
 - `DispatchStartReceipt` — typed `request_id`, `execution_id`, `action_sha256`, `dispatch_fence`,
@@ -37,7 +37,7 @@ trusted host-adapter ownership of dispatch, and requester/executor transport sep
 
 ## 1.2.0 recovery and public execution protocols (continuation CONT-001/003/004/005)
 
-The authoritative artifact is now `continuum-authorization-contracts==1.2.0`.
+The authoritative artifact is now `perennial-authorization-contracts==1.2.0`.
 
 - `DispatchStartReceipt.dispatch_fence` now requires `min_length=1`; an empty fence was
   never a valid start receipt.
@@ -53,3 +53,13 @@ The authoritative artifact is now `continuum-authorization-contracts==1.2.0`.
 |---|---|---|---|
 | `contracts/authorization_api_v1.py` | `38701766f09ada710577d5627ed577588fc927922c96bbdedcc5326c0a0bf9b2` | `41dd56a0c773aff86c3acfe04b407caf967ea30c863b6580e002dafd5b670234` | Non-empty fence plus documented execution/recovery protocols; existing models unchanged. |
 | `INTEGRATION.md` | `0844545031e06c6667c055b7ebec48d9a485e889075aba3bc57faccf0159c216` | `d2dee5914fa9eb4f2e3bcd1a2e67e857c603486fc2b1b2cbc7f99e9e040f267b` | Joint protocol amendment for operator recovery and provider surfaces. |
+
+## 1.2.0 project rename
+
+The SDK and its companion projects are renamed from Continuum to Perennial; only project
+names in the integration guide and two field descriptions change. The wire contract is unchanged.
+
+| Entry | Previous value | New value | Reason |
+|---|---|---|---|
+| `INTEGRATION.md` | `d2dee5914fa9eb4f2e3bcd1a2e67e857c603486fc2b1b2cbc7f99e9e040f267b` | `7d309d82021d1388eb386cfd629fe9f1bd58fd4bf700f53896baf9004c16b010` | Project and package names renamed to Perennial. |
+| `contracts/interop_v1.py` | `f16ab9c7b1271c7754f81a1de8280c1b7d879b333196ea9662deba7df89dafa1` | `fab9f86a84433359f247d1fef68ef656f647e322c4860d4696a2af92535c39c1` | Field descriptions name Perennial; models and wire bytes unchanged. |

@@ -7,10 +7,9 @@ The complete implementation suite finished with **192 passed, 2 skipped, 2 desel
 which need the sibling observer source on `PYTHONPATH`; run that way they add four
 orchestration tests and one client profile, all passing. The two deselected cases are
 `tests/test_core_postgres.py`: they require a disposable PostgreSQL service that was not
-started for this continuation. `docs/test-results.xml` preserves the JUnit results.
-All source, tests, examples and scripts pass Ruff lint. The authoritative contracts
-artifact remains `continuum-authorization-contracts==1.2.0` (unchanged bytes); the core
-wheel is `continuum-authorization==1.2.2` and the observer is `0.1.1`.
+started for this continuation. All source, tests, examples and scripts pass Ruff lint. The authoritative contracts
+artifact remains `perennial-authorization-contracts==1.2.0` (unchanged bytes); the core
+wheel is `perennial-authorization==1.2.2` and the observer is `0.1.1`.
 
 An out-of-tree joint run imported the sibling observer source (not an installed
 wheel) and exercised the real observer `AuthorizationClient` and `PromotionService`
@@ -44,14 +43,12 @@ modules and no runtime, wire, schema or migration change:
 
 The complete offline suite for that first pass finished with **197 passed, 4 skipped,
 0 failed**. The four
-skips are the optional pinned Continuum SDK and observer artifacts plus the
-editable-checkout wheel self-containedness assertion in this environment. JUnit
-results are in `docs/findings-2026-11-16/authorization-conformance-results.xml`. Ruff
+skips are the optional pinned Perennial SDK and observer artifacts plus the
+editable-checkout wheel self-containedness assertion in this environment. Ruff
 passes across `src`, `tests`, `scripts` and `examples`. PostgreSQL gates were not rerun because no
 schema, query or concurrency implementation changed. No authorization core defect was
-reproduced; the F6 lab failure is app host wiring. The detailed disposition is in
-[findings-2026-11-16/AUTHORIZATION_CONFORMANCE.md](findings-2026-11-16/AUTHORIZATION_CONFORMANCE.md)
-and the host callback guidance is in [HOST_EVIDENCE_READER.md](HOST_EVIDENCE_READER.md).
+reproduced; the F6 lab failure is app host wiring. The host callback guidance is in
+[HOST_EVIDENCE_READER.md](HOST_EVIDENCE_READER.md).
 
 ## 2026-11-16 post-recheck acceptance pass
 
@@ -71,11 +68,10 @@ no runtime, wire, schema or migration change:
   rechecked, and expiry versus confirmed revocation remain distinct states.
 
 The complete offline suite finished with **203 passed, 4 skipped, 0 failed** in this pass.
-The same four optional-artifact skips apply. Evidence is in
-`audit/conformance-acceptance.log` and `audit/conformance-acceptance.xml`. Ruff passes
-across `src`, `tests`, `scripts` and `examples`. PostgreSQL gates were not rerun because
-no schema, query or concurrency implementation changed. The installed-wheel joint
-conformance remains blocked on the SDK/observer joins and was not performed.
+The same four optional-artifact skips apply. Ruff passes across `src`, `tests`, `scripts`
+and `examples`. PostgreSQL gates were not rerun because no schema, query or concurrency
+implementation changed. The installed-wheel joint conformance remains blocked on the
+SDK/observer joins and was not performed.
 
 
 ## Verification performed
@@ -110,7 +106,7 @@ conformance remains blocked on the SDK/observer joins and was not performed.
 | Source distributions and wheels | Both distributions built successfully |
 | Wheel static resources | UI, migrations, provider OpenAPI/license, public schemas/fixtures present |
 | Clean wheel install | Succeeded with hash-locked dependencies in a separate environment |
-| Core without optional SDK | Verified no `continuum_agent` installed; full observer promotion demo passed |
+| Core without optional SDK | Verified no `perennial_agent` installed; full observer promotion demo passed |
 
 The API and HTTP provider tests use in-process ASGI/MockTransport execution. They
 exercise actual request parsing, authentication, policy and persistence without opening
@@ -122,9 +118,9 @@ with no live model inference.
 | Example | Observed result |
 |---|---|
 | `observer_promotion_demo.py` | Null review deadline, authenticated approval, feed checkpoint, one fake host effect, succeeded receipt; also run from installed wheels without SDK |
-| `continuum_review_demo.py` | `waiting_authorization` → restart → resolution → completed; one effect and one transcript result |
-| `continuum_revocation_demo.py` | Grant revoked after stored allow; zero effects, execution remains not started |
-| `continuum_pending_demo.py` | Foreground and background accepted jobs; accepted then duplicate completion receipts; one effect each |
+| `perennial_review_demo.py` | `waiting_authorization` → restart → resolution → completed; one effect and one transcript result |
+| `perennial_revocation_demo.py` | Grant revoked after stored allow; zero effects, execution remains not started |
+| `perennial_pending_demo.py` | Foreground and background accepted jobs; accepted then duplicate completion receipts; one effect each |
 | `harness_guard_demo.py` | Lost acknowledgement; exactly one fake host effect, local uncertain state, host success evidence, no automatic retry |
 | `aap_finite.py` | Pending → approved → consumed claim under explicit finite limits; no host effect |
 
@@ -134,7 +130,7 @@ with no live model inference.
 |---|---|
 | Python | 3.12.14 |
 | Authorization server / contracts | 1.2.0 / 1.2.0 |
-| Continuum SDK | 0.1.0; supplied commit `f680da40857fb7a95deaed5aeab01a1d10a1f5dd` |
+| Perennial SDK | 0.1.0; supplied commit `f680da40857fb7a95deaed5aeab01a1d10a1f5dd` |
 | Pydantic | 2.14.3 |
 | SQLAlchemy | 2.0.57 |
 | Alembic | 1.20.1 |
@@ -153,8 +149,8 @@ server or pulled into the core runtime.
 ## Explicit external validation limits
 
 These limits describe the original 1.0.0 environment. Later audit runs used a
-disposable PostgreSQL 18.7 container successfully with the selector event loop; that
-is recorded in `INTEGRATION_AUDIT.md`, and this continuation did not repeat it.
+disposable PostgreSQL 18.7 container successfully with the selector event loop, and
+this continuation did not repeat it.
 
 **Live PostgreSQL (historical 1.0.0 run):** the environment had no Docker executable
 and rejected Unix socket creation with `PermissionError: Operation not permitted`. A
@@ -194,10 +190,10 @@ and JavaScript syntax were checked; a browser-based visual layout test was not r
 ## Reproduce
 
 ```bash
-python -m pytest tests -q --junitxml=docs/test-results.xml
+python -m pytest tests -q
 python -m ruff check src tests examples scripts
 python -m ruff format --check src tests examples scripts
-node --check src/continuum_authorization/ui/app.js
+node --check src/perennial_authorization/ui/app.js
 python scripts/export_openapi.py
 python -m build --no-isolation packages/contracts
 python -m build --no-isolation

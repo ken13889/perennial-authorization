@@ -1,11 +1,11 @@
 # Local disposable PostgreSQL/API/worker profile. Never points at production by default.
-name: continuum-authorization-local
+name: perennial-authorization-local
 x-app: &app
   build:
     context: .
     args:
       PYTHON_IMAGE: ${PYTHON_IMAGE:?Set a verified Python image tag or digest}
-  image: continuum-authorization:1.0.0
+  image: perennial-authorization:1.0.0
   environment: &environment
     AUTH_ENVIRONMENT: development
     AUTH_DATABASE_URL: postgresql+psycopg://authorization:${AUTH_DB_PASSWORD:?Set a generated database password}@database/authorization
